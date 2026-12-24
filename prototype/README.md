@@ -2,7 +2,7 @@
 
 Playable and visual artifacts for **Xì Dách — Legal Cheating**. This folder stores the current prototype. It is not a production app and not a published web build.
 
-Rules the prototype is meant to follow: [wiki/rules-and-tricks.md](../wiki/rules-and-tricks.md). Open algorithm questions: [wiki/algorithms-and-game-theory.md](../wiki/algorithms-and-game-theory.md).
+Rules the prototype is meant to follow: [wiki/rules-and-tricks.md](../wiki/rules-and-tricks.md). AI notes: [wiki/algorithms-and-game-theory.md](../wiki/algorithms-and-game-theory.md). Unresolved caveats: [wiki/open-questions-and-balance-caveats.md](../wiki/open-questions-and-balance-caveats.md).
 
 ## Live interactive Canvas prototype
 
@@ -33,9 +33,9 @@ Verified by reading the archived source (24 Dec 2026), not by a Monte Carlo stud
 
 - Authentic scoring, hidden *quắc*, both-*quắc* push, and the candle / table ladder.
 - Two trick uses per round; hand 1 Peek-only unless **Unlock all 5 tricks from hand 1** is on.
-- Raise (*Tố*) as a post-play window. A House fold pays the player half the original bet. A player fold to a House raise loses half the original bet.
-- Post-raise House draw pressure after the player raises and the House calls.
-- Plant 0 as a visible 0 on top of the shoe. Burn Top always answers Plant 0 when that House trick is live.
+- Raise (*Tố*) as a post-play window. A fold ends the hand immediately. A House fold pays the player half the original bet. A player fold to a House raise loses half the original bet.
+- Post-raise House draw pressure in `runDealerStep` after the player raises and the House calls. `dealerAnswersRaise` uses a strength-based call curve and a −10% adjustment for any 4–5 card hand; it does not specifically fear a visible 5th-card 0.
+- Plant 0 as a visible 0 on top of the shoe. A planted 0 scores 0. Burn Top always answers Plant 0 when that House trick is live.
 - Algorithmic Coward and Maniac seats with probabilistic tells.
 
 No recorded simulation totals live in this repository yet. Balance watch-items stay hypotheses until a named sim is run.

@@ -2,7 +2,7 @@
 
 **21 Grams** is the official title. The subtitle is ***Xì Dách — Legal Cheating***: Vietnamese blackjack in one smoky room. The familiar game is the floor. Legal cheating is the layer on top. The stakes are a soul debt, three Soul Candles, and a short climb across three tables.
 
-See also: [user stories](user-stories.md), [rules and tricks](rules-and-tricks.md), [algorithms](algorithms-and-game-theory.md), [art and animation](art-and-animation.md), [decisions log](decisions-log.md).
+See also: [user stories](user-stories.md), [rules and tricks](rules-and-tricks.md), [algorithms](algorithms-and-game-theory.md), [open questions](open-questions-and-balance-caveats.md), [art and animation](art-and-animation.md), [decisions log](decisions-log.md).
 
 ## Pitch
 
@@ -38,7 +38,7 @@ Cheating is a budget, not a secret the UI hides from the player.
 - Four House Counter-Tricks (*Chiêu Nhà Cái*), shown face-up. One on Table 1, two on Tables 2 and 3.
 - Hidden *quắc* is the bluff. *Tố* is how that bluff cashes or gets called.
 
-The design test: every trick needs a counter, a cost, or a read. A trick that is always correct is a leak. Open leaks and watch-items are listed in [algorithms and game theory](algorithms-and-game-theory.md).
+The design test: every trick needs a counter, a cost, or a read. A trick that is always correct is a leak. Open leaks and watch-items are listed in [open questions and balance caveats](open-questions-and-balance-caveats.md).
 
 ### 3. Visceral stakes: 3 Soul Candles and 50 → 150 across 3 tables
 

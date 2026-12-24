@@ -1,6 +1,6 @@
 # Algorithms and game theory
 
-Current AI and math notes for **Xì Dách — Legal Cheating**. Rules: [rules and tricks](rules-and-tricks.md). Decisions: [decisions log](decisions-log.md).
+Current AI and math notes for **Xì Dách — Legal Cheating**. Rules: [rules and tricks](rules-and-tricks.md). Unresolved trade-offs: [open questions and balance caveats](open-questions-and-balance-caveats.md). Decisions: [decisions log](decisions-log.md).
 
 **Status of numbers.** Probabilities on this page that appear in the Canvas prototype are **prototype behavior**, verified by reading [`prototype/canvas/source.canvas.tsx`](../prototype/canvas/source.canvas.tsx) on 24 Dec 2026. They are not Monte Carlo results. This repository has **no recorded simulation study** yet. EV claims that have not been measured are **hypotheses**.
 
@@ -37,7 +37,11 @@ Keep seat AI behind a small interface: observe public state, choose hit or stand
 
 ## Raise (*Tố*) game theory
 
-*Tố* is the bluff cash-out for hidden *quắc* and the pressure tool for a strong hand.
+*Tố* is the bluff cash-out for hidden *quắc* and the pressure tool for a strong hand. Open fold-policy questions: [open questions and balance caveats](open-questions-and-balance-caveats.md).
+
+### Fold ends the hand
+
+**Fold** means refuse the raise and end that hand immediately. There is no post-fold "reconsideration" by the House. A House fold to a player raise pays half the original bet and skips the *Xét*. A player fold to a House raise loses half the original bet and skips the *Xét*. **Verified** in the prototype: `dealerFold` and `youFold` settle at once.
 
 ### 50% fold vs 100% fold
 
@@ -45,19 +49,17 @@ Two House fold policies were compared as design options:
 
 | Policy | What it does | Cost |
 | --- | --- | --- |
-| **100% fold** when raised | Every raise collects the fold payout if the House always lays down. | Creates a dominant **"always raise on 20–21"** strategy. The raise window stops being a read. |
-| **50% fold** | Half the time a raise is called and goes to the *Xét*. | Preserves the trap-vs-raise choice. Cost: a busted hand gets a **50% bailout** when raised by the House, because half the time the raise is not called and the *quắc* never stands a showdown. |
+| **100% fold** when raised | Every raise collects the fold payout if the House always lays down. | Creates a strictly dominant **"always raise on 20–21"** strategy. Trap-quietly (+10) vs raise-greedily (+5 / +20) stops being a mind game. |
+| **50% fold** | Half the time a raise is called and goes to the *Xét*. | Preserves the trap-vs-raise choice. Cost: a busted hand that raises can still cash a House fold, and a busted player facing a House raise can exit for half the stake. |
 
-The v1 choice is **not** 100% fold. A 100% fold rate makes raising 20–21 automatic and deletes the trap. A 50% fold rate keeps the choice alive: raise as a bluff or as value, and sometimes get called.
-
-The cost of 50% is real. A busted hand that raises still gets a bailout whenever the House folds. That bailout is the price of keeping 20–21 from being an automatic raise.
+The v1 choice is **not** 100% fold. A 100% fold rate makes raising 20–21 automatic and deletes the trap. A 50% fold rate keeps the choice alive: raise as a bluff or as value, and sometimes get called. That is why 50% fold works as the design frame.
 
 **Prototype behavior (verified in source, not a sim):** the House does not use a flat 50% or 100% fold. `dealerAnswersRaise` calls with a strength-based probability:
 
 - Natural or *Ngũ Linh*: call 100%.
 - *Quắc*: call 10% (the House usually folds a busted hand, and can still bluff-call rarely).
 - 19+: call 90%. 17–18: call 60%. Else: call 30%.
-- A 4–5 card player hand lowers call chance by 10 points (*Ngũ Linh* chase read).
+- A 4–5 card player hand lowers call chance by 10 points (*Ngũ Linh* chase read). The function does **not** specifically fear a visible 5th-card 0.
 - House Spy adjusts the call if the seen card is still in that hand.
 
 So the prototype is closer to a **variable call rate** than to a flat 50% fold. The 50% vs 100% discussion remains the design frame: never make fold automatic, and never make raise automatic on 20–21. Whether the prototype curve actually avoids "always raise 20–21" is a **hypothesis** until someone measures raise EV by hand strength.
@@ -68,9 +70,15 @@ Prototype: call for double, or fold and lose half the original bet. The House ra
 
 A player who always folds to a House raise loses half and never catches a House *quắc* bluff. A player who always calls pays the full double when the House is strong. That is the intended mix, still unmeasured.
 
+### Missed / asymmetric caveat
+
+Post-raise draw pressure only works one way. When the **player** raises and the House calls, the House still draws, so a raise can bait a House *quắc*. When the **House** raises the **player**, the player has already finished drawing. A busted player who folds for −5 on a 10-chip stake still gets a 50% bailout instead of losing −10 at the *Xét*.
+
+Open options, none chosen: keep symmetric 50%; tighten the player-fold penalty to about 75%; or move to 100% fold where *Tố* costs 1 Trick. Full write-up: [open questions](open-questions-and-balance-caveats.md).
+
 ## Post-raise House draw pressure (implemented)
 
-When the player raises and the House calls, the House draws more aggressively. Implemented in the prototype `runDealerStep`:
+When the player raises and the House calls, the House draws more aggressively. The House draws **after** the raise window, so a called player raise gives the House a 3-way choice: fold, call and stand, or call and draw aggressively and risk *quắc*. Implemented in the prototype `runDealerStep`:
 
 | House total | Draw chance after a called player raise |
 | --- | --- |
@@ -83,45 +91,49 @@ The extra draw does **not** fire if House Spy saw a **weak** card still sitting 
 
 Intent: a bold raise can bait the House into busting. Standing pat on 16–17 after a call would make raises on made hands too safe for the House.
 
+This pressure is **one-way**. It does not apply when the House raises the player, because the player has already finished drawing. See the asymmetry caveat above and on [open questions](open-questions-and-balance-caveats.md).
+
 Without a raise, the prototype House must hit below 16. On Tables 2–3 it also draws on 16 with 35% chance ("greedy"). That greedy 16 is separate from raise pressure.
 
 **Watch-item (hypothesis):** 80% on 16 after a call may be correct pressure, or it may make raising 20 a way to farm House busts. Needs a sim: House bust rate and player EV on raise-and-called, split by player total.
 
 ## Plant 0 (*Cài Lá 0*) and fake *Ngũ Linh* bluffing
 
-Plant 0 puts a visible 0 on top of the shoe. Everyone can see it. The next draw takes it, unless Burn Top removes it.
+Plant 0 puts a visible 0 on top of the shoe. Everyone can see it. The next draw takes it, unless Burn Top removes it. A planted 0 scores **0**. It cannot pull a *quắc* total back to ≤ 21. Open gaps: [open questions](open-questions-and-balance-caveats.md).
 
 ### Early plant vs 5th-card visibility
 
-- **Early (3rd or 4th card):** a planted 0 is a cheap extra card toward *Ngũ Linh*, or a way to dilute a stiff total. It is visible, so the House and the other seats know a 0 is coming.
-- **5th card:** a visible 0 on a **busted 4-card hand** can complete a fake *Ngũ Linh*. The hand looks like a five-card chase. At the *Xét* the 0 may pull a *quắc* back to ≤ 21, or the player may stand on the story and hope the House folds to a later raise.
+- **Early (3rd or 4th card):** taking 0 early and then drawing unknown real cards hides whether the hand later hit *Ngũ Linh*, stopped on 19, or busted. The 0 is visible, so everyone knows a 0 arrived; the later cards stay unread. That preserves unreadable bluffs.
+- **5th card, subtle flip:** taking a visible 0 as the **5th card** telegraphs "1.5× *Ngũ Linh*." On a raise, a smart House should **fold**, not call. Taking that visible 5th-card 0 on a **busted 4-card (*quắc*) hand** is a **fake *Ngũ Linh* bluff**: the player wants the dealer to fold so the chips are stolen **without flipping**.
 
-The bluff works because *Ngũ Linh* beats a normal 21 and pays 1.5×. A 5th-card 0 is the loudest version of that story.
+The bluff works because *Ngũ Linh* beats a normal 21 and pays 1.5×. A 5th-card 0 is the loudest version of that story. The *Xét* still scores the real total: five cards over 21 remain *quắc*.
 
 ### Balance watch-items
 
-- **Guaranteed 1.5× *Ngũ Linh* when Burn Top is absent.** If Plant 0 is live and Burn Top is not in the House kit this round, a player who can draw the planted 0 as a fifth card and stay ≤ 21 has a guaranteed *Ngũ Linh* line. Table 1 often lacks Burn Top, because the House holds only one counter-trick from a three-trick pool. This is a **hypothesis** about frequency and EV until measured.
-- **AI dealer does not yet specifically fear a 5th-card 0.** Prototype House call and raise logic looks at hand strength, card count (4–5 cards looks like a *Ngũ Linh* chase), and House Spy. It does not have a dedicated "visible 0 on a 4-card bust" fear. A human House would respect that picture more. Until the dealer AI treats a 5th-card 0 as a special case, Plant 0 bluffs may be under-punished. **Hypothesis.**
+- **Guaranteed 1.5× *Ngũ Linh* when Burn Top is absent.** Without Burn Top, Plant 0 on any 4-card hand that is still ≤ 21 is a guaranteed *Ngũ Linh*, because the 0 adds a fifth card and 0 points. Watch for a dominant strategy in playtests. Possible fixes, none chosen: a planted 0 does not count toward *Ngũ Linh*, or Plant 0 is limited to once per table or run. Table 1 often lacks Burn Top, because the House holds only one counter-trick from a three-trick pool. Frequency and EV are **hypotheses** until measured.
+- **AI dealer does not yet specifically fear a 5th-card 0.** `dealerAnswersRaise` only applies a −10% call rate for any 4–5 card hand. It does not have a dedicated "visible 0 on a 4-card bust" fear. A human House would fold more often to that picture. Until the dealer AI treats a 5th-card 0 as a special case, Plant 0 bluffs may be under-punished. **Verified** AI gap; the EV effect is a **hypothesis**.
 
 Burn Top always answers Plant 0 in the prototype when Burn Top is live. That is the intended hard counter. The leak is the rounds where Burn Top is absent.
 
 ## Force Draw (*Ép Rút*) evaluation
 
-Force Draw was evaluated as a possible extra trick: compel a seat to take another card. It is **not** in the v1 kit.
+Force Draw was evaluated as a possible extra trick: compel a seat to take another card. It is **not** in the v1 kit. Full caveat list: [open questions](open-questions-and-balance-caveats.md).
+
+Reactive counterplay (**Plant 0**, **Peek**, **Swap**) can turn Force Draw into a resource fight. That is the best argument for adding it. The four caveats below still have to be weighed **before** adding it.
 
 ### Four caveats
 
-1. **Only the House is a meaningful target in *Xì Dách*.** Forcing the Coward or the Maniac to hit rarely changes the human's payout. The human is paid against the *Nhà Cái*, not against the other seats. A trick that mostly hits side seats is noise.
-2. **Turn-order and reaction-window bloat.** A force needs a timing window, a target, and a response. The round already has play, tricks, AI turns, a raise window, House raise, House draw, and *Xét*. Another window slows the one-room loop.
-3. **Trick hoarding.** A fifth-or-sixth combat trick encourages saving the budget for one perfect moment. The v1 kit already has Peek, Swap, Plant 0, and 2nd *cửa* competing for two uses.
-4. **Overlap with *Tố*.** Raise already pressures the House: fold, or call and then draw under raise pressure. Force Draw would push the House to take a card more directly, which is close to what a called raise already does.
+1. **Target problem.** In *Xì Dách* you only compete against the *Nhà Cái*, not other players. Forcing the Coward or the Maniac to hit rarely changes the human's payout. A trick that mostly hits side seats is noise.
+2. **Turn-order and reaction-window bloat.** A force needs a timing window, a target, and a response. Extra `if/else` windows slow the one-room loop, which already has play, tricks, AI turns, a raise window, House raise, House draw, and *Xét*.
+3. **Defensive trick hoarding.** Players hold 1 Trick every round as insurance against being forced. The v1 kit already has Peek, Swap, Plant 0, and 2nd *cửa* competing for two uses.
+4. **Overlap with *Tố*.** Raise already pressures the House to draw via psychology: fold, or call and then draw under raise pressure. Force Draw would push the House to take a card more directly.
 
-### What might still be worth keeping
+### Viable narrow versions if ever added
 
-- **Peek + Force Draw combo:** Peek the top card, then force the House to take it. That is a real information combo, and also a likely dominant line if Peek is cheap.
-- **House-only anti-*dằn-dơ* trigger:** a narrow rule that forces a draw when a seat stands on a suspiciously low total, aimed at stalling (*dằn dơ*) rather than a free player trick.
+- **Peek + Force Draw:** a 2-trick combo against the House. Peek the top card, then force the House to take it. Peek is already countered by *Burn Top*; the forced House draw is already answerable by *House Swap*. No new reaction phase is required. Still a likely dominant line if Peek is cheap.
+- **House-only anti-*dằn-dơ* trigger:** a narrow rule that forces a draw when a seat stands on a 2-card low total, aimed at stalling (*dằn dơ*) rather than a free player trick.
 
-v1 decision: leave Force Draw out. Revisit only with a sim that shows *Tố* plus raise-pressure cannot create enough House busts, and only as a House-only or tightly costed action. See [decisions log](decisions-log.md).
+v1 decision: leave Force Draw out. Revisit only with a sim that shows *Tố* plus raise-pressure cannot create enough House busts, and only as one of those narrow shapes. See [decisions log](decisions-log.md).
 
 ## Other prototype algorithms worth knowing
 
@@ -138,7 +150,8 @@ No sim has been recorded. Useful first studies, each with method and sample writ
 
 1. Raise EV by player total, with and without hidden *quắc*, under the prototype House call curve.
 2. House bust rate after a called raise, split by House 16 / 17 / 18.
-3. Plant 0 win rate and 1.5× *Ngũ Linh* rate, split by Burn Top present vs absent.
-4. Table 1 vs Table 3 run-win rate from 50 chips, 3 candles, target 150.
+3. Plant 0 win rate and 1.5× *Ngũ Linh* rate, split by Burn Top present vs absent, and split by early plant vs 5th-card 0.
+4. Player-fold EV when the House raises a hidden *quắc*, under 50% fold, ~75% fold penalty, and 100% fold with *Tố* costing 1 Trick.
+5. Table 1 vs Table 3 run-win rate from 50 chips, 3 candles, target 150.
 
 Until those exist, treat balance statements as hypotheses.

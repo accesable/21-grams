@@ -2,7 +2,7 @@
 
 Chronological record of major design decisions for **21 Grams** (*Xì Dách — Legal Cheating*), 23–24 Dec 2026. Each entry names the choice and the trade-off.
 
-Related pages: [vision](vision-and-pillar.md), [rules](rules-and-tricks.md), [algorithms](algorithms-and-game-theory.md), [art and animation](art-and-animation.md), [prototype](../prototype/README.md).
+Related pages: [vision](vision-and-pillar.md), [rules](rules-and-tricks.md), [algorithms](algorithms-and-game-theory.md), [open questions](open-questions-and-balance-caveats.md), [art and animation](art-and-animation.md), [prototype](../prototype/README.md).
 
 No Monte Carlo study is attached to these decisions. Prototype probabilities are implementation facts, not measured balance results.
 
@@ -54,9 +54,11 @@ Blueprint checkpoint: `acf5bda6645942c6a4`.
 
 **Decision.** Do not make the House fold 100% of the time when raised. Keep a fold rate that preserves trap-vs-raise. Design discussion centered on **50% fold** vs **100% fold**.
 
-**Trade-off.** 100% fold creates a dominant "always raise on 20–21" strategy. 50% fold keeps the choice and gives busted hands a 50% bailout when the House folds to their raise.
+**Trade-off.** 100% fold creates a dominant "always raise on 20–21" strategy and deletes trap-quietly (+10) vs raise-greedily (+5 / +20). 50% fold keeps that mind game. Fold itself ends the hand immediately; the House does not reconsider after a fold.
 
 **Prototype follow-through (24 Dec).** The canvas uses a strength-based call curve, not a flat 50% fold. Naturals always call; a House *quắc* rarely calls. Whether that curve avoids the 20–21 leak is unmeasured.
+
+**Open follow-through (24 Dec).** When the House raises a player who has already finished drawing, a busted player fold still pays only half the stake. Options still open: keep symmetric 50%, tighten that fold penalty to ~75%, or move to 100% fold with *Tố* costing 1 Trick. See [open questions](open-questions-and-balance-caveats.md).
 
 ---
 
@@ -84,7 +86,7 @@ Blueprint checkpoint: `acf5bda6645942c6a4`.
 
 **Decision.** When the player raises and the House calls, the House draws more aggressively: 80% on 16, 55% on 17, 20% on 18 vs a 2-card raise, unless House Spy saw a weak card in the raised hand.
 
-**Trade-off.** Bold raises can bait a House bust, which gives *Tố* a second payoff besides the fold. The risk is over-farming House busts with raises on made hands. Unmeasured.
+**Trade-off.** Bold raises can bait a House bust, which gives *Tố* a second payoff besides the fold. The House draws after the raise window, so a called player raise is a 3-way House choice: fold, call and stand, or call and draw. That pressure is one-way: it does not apply when the House raises a player who has already finished drawing. The risk is over-farming House busts with raises on made hands. Unmeasured.
 
 **Rejected.** House draw policy independent of raises. Cleaner dealer AI, weaker raise fantasy.
 
@@ -94,7 +96,7 @@ Blueprint checkpoint: `acf5bda6645942c6a4`.
 
 **Decision.** Keep Plant 0 as a visible 0 on the shoe. Allow early plants and 5th-card fake *Ngũ Linh* bluffs. Do not remove the trick in v1.
 
-**Trade-off.** Plant 0 is the loudest cheat and the best *Ngũ Linh* setup. Watch-items: guaranteed 1.5× *Ngũ Linh* when Burn Top is absent; AI dealer does not yet specifically fear a 5th-card 0.
+**Trade-off.** Plant 0 is the loudest cheat and the best *Ngũ Linh* setup. A planted 0 scores 0, so it cannot rescue a *quắc* total. A visible 5th-card 0 telegraphs 1.5× *Ngũ Linh*, so a smart House should fold; on a busted 4-card hand that same picture is a fake *Ngũ Linh* bluff that wants the fold without a flip. Early plants (3rd/4th card) keep later real draws unreadable. Watch-items: without Burn Top, Plant 0 on any 4-card hand ≤ 21 is a guaranteed 1.5× *Ngũ Linh*; `dealerAnswersRaise` only applies −10% call rate for any 4–5 card hand and does not yet specifically fear a visible 5th-card 0. Possible later fixes, not chosen: planted 0 does not count toward *Ngũ Linh*, or Plant 0 once per table/run. See [open questions](open-questions-and-balance-caveats.md).
 
 **Rejected.** Hidden planted cards, or Plant 0 only on cards 3–4. Hidden plants are stronger and less fair. A timing ban would cut the best bluff.
 
@@ -104,9 +106,9 @@ Blueprint checkpoint: `acf5bda6645942c6a4`.
 
 **Decision.** Do not add Force Draw to the v1 kit.
 
-**Trade-off.** Four caveats: only the House is a meaningful target; turn-order and reaction windows bloat; trick hoarding; overlap with *Tố*. Possible later shapes: Peek + Force Draw, or a House-only anti-*dằn-dơ* trigger.
+**Trade-off.** Reactive counterplay (Plant 0, Peek, Swap) could turn Force Draw into a resource fight. Four caveats still block a v1 add: target problem (you only compete against the *Nhà Cái*); turn-order / reaction-window bloat; defensive trick hoarding; overlap with *Tố*. Possible later shapes: a Peek + Force Draw 2-trick combo against the House (already countered by Burn Top / House Swap, no new reaction phase), or a House-only anti-*dằn-dơ* trigger on 2-card stands.
 
-**Rejected for now.** Adding Force Draw as a sixth player trick. Revisit only with evidence that *Tố* plus raise pressure cannot make the House draw.
+**Rejected for now.** Adding Force Draw as a sixth player trick. Revisit only with evidence that *Tố* plus raise pressure cannot make the House draw. See [open questions](open-questions-and-balance-caveats.md).
 
 ---
 
@@ -147,3 +149,23 @@ Blueprint checkpoint: `acf5bda6645942c6a4`.
 **Trade-off.** A readable Steam-facing cartoon sells the table to a broad audience and stays cheap to produce. The cost is less painterly atmosphere, and juice that must wait on rules that are still moving.
 
 **Rejected.** A niche illustration style that would narrow the audience, and a high-scope frame-animation pipeline before the core rules stabilize. Art specs stay lightweight until then.
+
+---
+
+## 2026-12-24 — Open questions page for unresolved caveats
+
+**Decision.** Keep unresolved *Tố* fold asymmetry, Plant 0 *Ngũ Linh* gaps, and Force Draw caveats on a dedicated [open questions and balance caveats](open-questions-and-balance-caveats.md) page, cross-linked from [the wiki index](INDEX.md). Do not treat those watch-items as settled v1 rules.
+
+**Trade-off.** A separate page keeps one topic per file and stops open leaks from being buried in the ruleset. The cost is one more page to keep in sync when a caveat is later closed.
+
+**Rejected.** Folding every unresolved trade-off into [rules and tricks](rules-and-tricks.md), which would mix settled rules with open options.
+
+---
+
+## 2026-12-24 — Four-agent workflow, including Art & Animation
+
+**Decision.** The project roster is four named agents: **Game ideas** (orchestrator), **21 Grams Coding & Tech** (dual-mode: local Mac clone on desktop, CloudAgent on phone), **21 Grams Wiki Keeper** (owns [`wiki/`](INDEX.md)), and **21 Grams Art & Animation** (owns the lightweight visual brief on [art and animation](art-and-animation.md)). Roster: [README](../README.md).
+
+**Trade-off.** Naming Coding & Tech and Art & Animation matches how the work actually splits, including phone vs desktop prototype access. The cost is a fourth lane to keep from drifting, and art still cannot rewrite rules.
+
+**Rejected.** Keeping the older three-agent names (*Xi Dach Prototype Builder*, *Xi Dach Wiki Keeper*) and leaving art as an unowned page.

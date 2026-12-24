@@ -1,6 +1,6 @@
 # Rules and tricks (v1)
 
-Complete v1 ruleset for **Xì Dách — Legal Cheating**. Vision: [vision and pillars](vision-and-pillar.md). Stories: [user stories](user-stories.md). Math and open trade-offs: [algorithms and game theory](algorithms-and-game-theory.md).
+Complete v1 ruleset for **Xì Dách — Legal Cheating**. Vision: [vision and pillars](vision-and-pillar.md). Stories: [user stories](user-stories.md). Math: [algorithms and game theory](algorithms-and-game-theory.md). Unresolved trade-offs: [open questions and balance caveats](open-questions-and-balance-caveats.md).
 
 Where the Canvas prototype adds a concrete timing or probability, this page records it as **prototype behavior**. Those notes are implementation facts, not a balance certificate.
 
@@ -21,7 +21,7 @@ The shoe reshuffles in the prototype when fewer than 18 cards remain at the star
 
 ## Authentic *Xì Dách* scoring
 
-Card values: 2–10 face value; J/Q/K = 10; planted 0 = 0.
+Card values: 2–10 face value; J/Q/K = 10; planted 0 = 0. A planted 0 adds a card and 0 points. It cannot pull a *quắc* total back to ≤ 21.
 
 ### Hand ranks (high to low)
 
@@ -95,9 +95,9 @@ Table and minimum follow the current chip count. Prototype bet buttons are the m
 | --- | --- | --- |
 | Peek | *Soi Nọc* | See the top card of the shoe. |
 | Swap | *Tráo Bài* | Swap your last card with the top of the shoe. If a 2nd *cửa* is open, you may instead swap last cards between your two *cửa*. |
-| Plant 0 | *Cài Lá 0* | Put a visible 0 on top of the shoe. The next draw takes it, unless Burn Top removes it. |
+| Plant 0 | *Cài Lá 0* | Put a visible 0 on top of the shoe. The next draw takes it, unless Burn Top removes it. A 5th-card 0 on a ≤ 21 four-card hand is *Ngũ Linh*. The same picture on a busted four-card hand is a fake *Ngũ Linh* bluff. |
 | Open 2nd Cửa + Swap Bets | *Mở Cửa Phụ* + *Đổi Cược* | Open a second hand with a matching bet and two new cards. Once per round, swap the two bets. |
-| Raise or Fold | *Tố* | In the raise window, double a hand or decline. If the House raises you, call for double or fold for half. |
+| Raise or Fold | *Tố* | In the raise window, double a hand or decline. If the House raises you, call for double or fold for half. Fold ends that hand immediately. |
 
 ### Trick notes
 
@@ -113,8 +113,11 @@ Table and minimum follow the current chip count. Prototype bet buttons are the m
 - House folds: the House pays you **half the original bet**, without flipping. Your raised stake returns with that half-bet profit.
 - House calls: the hand goes to the *Xét* at the doubled stake.
 - House raises you: call by matching the original bet (stake becomes 2×), or fold and lose **half the original bet**.
+- Fold ends the hand immediately. The House does not reconsider after a fold. Folded hands skip the *Xét*.
 
-Fold-rate design (50% vs 100%) is discussed in [algorithms](algorithms-and-game-theory.md). The prototype House does **not** fold 100% of the time; it uses a strength-based call probability.
+Fold-rate design (50% vs 100%) and the House-raise asymmetry caveat are discussed in [algorithms](algorithms-and-game-theory.md) and kept open on [open questions](open-questions-and-balance-caveats.md). The prototype House does **not** fold 100% of the time; it uses a strength-based call probability.
+
+Force Draw (*Ép Rút*) is **not** in the v1 kit. See [open questions](open-questions-and-balance-caveats.md).
 
 ## House Counter-Tricks (*Chiêu Nhà Cái*)
 

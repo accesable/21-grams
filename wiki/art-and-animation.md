@@ -1,6 +1,6 @@
 # Art and animation
 
-Initial Art & Animation Direction for **21 Grams** (*Xì Dách — Legal Cheating*). This page is a lightweight brief, not a locked art bible. Vision: [vision and pillars](vision-and-pillar.md). Rules: [rules and tricks](rules-and-tricks.md). Decisions: [decisions log](decisions-log.md).
+Initial Art & Animation Direction for **21 Grams** (*Xì Dách — Legal Cheating*). This page is a lightweight brief, not a locked art bible. **21 Grams Art & Animation** owns this brief. Vision: [vision and pillars](vision-and-pillar.md). Rules: [rules and tricks](rules-and-tricks.md). Open caveats: [open questions](open-questions-and-balance-caveats.md). Decisions: [decisions log](decisions-log.md). Team roster: [README](../README.md).
 
 ## Visual pillars
 

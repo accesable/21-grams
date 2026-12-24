@@ -10,19 +10,21 @@ Do not publish a web app from this repository. The Canvas prototype is a design 
 
 ## Read first
 
-1. [`README.md`](README.md) — folder map and the three-agent workflow.
+1. [`README.md`](README.md) — folder map and the four-agent workflow.
 2. [`wiki/INDEX.md`](wiki/INDEX.md) — map of every wiki page.
 3. [`wiki/rules-and-tricks.md`](wiki/rules-and-tricks.md) — v1 ruleset.
-4. [`wiki/algorithms-and-game-theory.md`](wiki/algorithms-and-game-theory.md) — AI, *Tố*, Plant 0, and open trade-offs.
-5. [`prototype/README.md`](prototype/README.md) — live canvas, blueprint checkpoint, and source-sync notes.
+4. [`wiki/algorithms-and-game-theory.md`](wiki/algorithms-and-game-theory.md) — AI, *Tố*, Plant 0, and Force Draw.
+5. [`wiki/open-questions-and-balance-caveats.md`](wiki/open-questions-and-balance-caveats.md) — unresolved fold, Plant 0, and Force Draw caveats.
+6. [`prototype/README.md`](prototype/README.md) — live canvas, blueprint checkpoint, and source-sync notes.
 
-## Three-agent lanes
+## Four-agent lanes
 
 | Agent | Lane |
 | --- | --- |
 | **Game ideas** | Orchestrator. Frames the question, routes work, and demands pushback before a rule is treated as settled. |
-| **Xi Dach Prototype Builder** | Code, simulations, and prototype changes. |
-| **Xi Dach Wiki Keeper** | [`wiki/`](wiki/INDEX.md) LLM docs. |
+| **21 Grams Coding & Tech** | Code, simulations, and prototype changes. Dual-mode: local Mac clone on desktop, CloudAgent on phone. |
+| **21 Grams Wiki Keeper** | [`wiki/`](wiki/INDEX.md) LLM docs. |
+| **21 Grams Art & Animation** | [`wiki/art-and-animation.md`](wiki/art-and-animation.md). Visual and juice brief. Does not rewrite rules. |
 
 If you are acting alone, still follow the lanes: change the prototype only against the rules, then update the wiki in the same change.
 
@@ -54,7 +56,8 @@ Whenever rules, tricks, payouts, AI behavior, or algorithms change:
 1. Update the matching wiki page.
 2. Update [`wiki/INDEX.md`](wiki/INDEX.md) if a page is added, removed, or renamed.
 3. Add a dated entry to [`wiki/decisions-log.md`](wiki/decisions-log.md) with the trade-off.
-4. If the Canvas prototype changed, refresh [`prototype/canvas/source.canvas.tsx`](prototype/canvas/source.canvas.tsx) and the notes in [`prototype/README.md`](prototype/README.md).
+4. Keep unresolved trade-offs on [`wiki/open-questions-and-balance-caveats.md`](wiki/open-questions-and-balance-caveats.md).
+5. If the Canvas prototype changed, refresh [`prototype/canvas/source.canvas.tsx`](prototype/canvas/source.canvas.tsx) and the notes in [`prototype/README.md`](prototype/README.md).
 
 Wiki conventions: one topic per file, relative Markdown links, concise prose, dated decisions with trade-offs. See [`.cursor/rules/wiki-conventions.mdc`](.cursor/rules/wiki-conventions.mdc).
 

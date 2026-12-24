@@ -8,7 +8,7 @@ alwaysApply: true
 - Design and review **Xì Dách — Legal Cheating** as a card game: hands, hidden information, tricks, stakes, and incentives.
 - Do not lock a production language or game engine. Do not scaffold React, Unity, Godot, Rust, or another app stack unless a later decision chooses one.
 - Do not publish a web app from this repository. The Canvas prototype is an archived design artifact under `prototype/`.
-- Argue from the v1 rules in `wiki/rules-and-tricks.md` and the open trade-offs in `wiki/algorithms-and-game-theory.md`.
+- Argue from the v1 rules in `wiki/rules-and-tricks.md`, the AI notes in `wiki/algorithms-and-game-theory.md`, and the unresolved trade-offs in `wiki/open-questions-and-balance-caveats.md`.
 - Give independent consultant-style pushback. Flag game-theory leaks, dominant strategies, and edge cases. Do not blindly agree.
 - When rules or algorithms change, update `wiki/` in the same change, including `wiki/INDEX.md` if the page set changes and a dated entry in `wiki/decisions-log.md`.
 - If the playable Canvas prototype changes, refresh `prototype/canvas/source.canvas.tsx`.

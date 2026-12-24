@@ -1,6 +1,6 @@
 # User stories
 
-Player-facing stories for the v1 loop. Rules detail lives in [rules and tricks](rules-and-tricks.md). Design trade-offs live in [algorithms and game theory](algorithms-and-game-theory.md).
+Player-facing stories for the v1 loop. Rules detail lives in [rules and tricks](rules-and-tricks.md). Design trade-offs live in [algorithms and game theory](algorithms-and-game-theory.md). Unresolved caveats live in [open questions and balance caveats](open-questions-and-balance-caveats.md).
 
 ## Dealing and playing loop
 
@@ -15,7 +15,7 @@ Player-facing stories for the v1 loop. Rules detail lives in [rules and tricks](
 
 - As a player, I want a hand over 21 to stay hidden until the *Xét*, so I can still look live.
 - As a player, I want two *quắc* hands to push, so a busted House hand is not an automatic loss for me and not an automatic win either.
-- As a player, I want to raise (*Tố*) a hidden *quắc* and sometimes collect when the *Nhà Cái* folds, so the bluff has a cash-out.
+- As a player, I want to raise (*Tố*) a hidden *quắc* and sometimes collect when the *Nhà Cái* folds, so the bluff has a cash-out. A fold ends the hand immediately, with no House reconsideration.
 - As a player, I want the House to raise me too, including on a busted House hand, so I have to decide whether to call the bluff or fold for half.
 - As a player, I want House Spy to sometimes see one of my cards, so a *quắc* bluff is not free once the House has a read.
 
@@ -32,7 +32,7 @@ Hand 1 is Peek-only unless the full kit is unlocked. Each round has two trick us
 
 - As a player, I want **Peek (*Soi Nọc*)** to show the top card of the shoe, so I can decide whether to hit, swap, or stand.
 - As a player, I want **Swap (*Tráo Bài*)** to trade my last card with the top of the shoe, or with my other *cửa*, so a bad last card is not always final.
-- As a player, I want **Plant 0 (*Cài Lá 0*)** to put a visible 0 on top of the shoe, so I can set up a later draw, including a fake *Ngũ Linh*.
+- As a player, I want **Plant 0 (*Cài Lá 0*)** to put a visible 0 on top of the shoe, so I can set up a later draw. An early plant keeps later real cards unreadable. A visible 5th-card 0 telegraphs *Ngũ Linh*, including as a fake *Ngũ Linh* bluff on a busted four-card hand.
 - As a player, I want **Open 2nd Cửa + Swap Bets (*Mở Cửa Phụ* + *Đổi Cược*)** as one trick family, so splitting the hand and moving the bets belong together.
 - As a player, I want **Raise or Fold (*Tố*)** in the window before the *Xét*, so I can double a hand I believe in, or fold when the House raises me.
 - As a player, I want Burn Top to threaten Peek and Plant 0, so information and planted cards can be taken away.

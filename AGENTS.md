@@ -1,0 +1,80 @@
+# Agent instructions
+
+Shared instructions for Grok CLI, Cursor, Claude, and any other agent working in this repository. [`GROK.md`](GROK.md) and [`CLAUDE.md`](CLAUDE.md) point here.
+
+## Purpose
+
+This repo is the design workspace for **Xì Dách — Legal Cheating**. Prefer gameplay, rules, algorithms, and the archived prototype over any production stack. Do not scaffold a React, Unity, Godot, Rust, or other engine app unless a later decision explicitly chooses one.
+
+Do not publish a web app from this repository. The Canvas prototype is a design artifact. Archive and sync it under [`prototype/`](prototype/README.md).
+
+## Read first
+
+1. [`README.md`](README.md) — folder map and the three-agent workflow.
+2. [`wiki/INDEX.md`](wiki/INDEX.md) — map of every wiki page.
+3. [`wiki/rules-and-tricks.md`](wiki/rules-and-tricks.md) — v1 ruleset.
+4. [`wiki/algorithms-and-game-theory.md`](wiki/algorithms-and-game-theory.md) — AI, *Tố*, Plant 0, and open trade-offs.
+5. [`prototype/README.md`](prototype/README.md) — live canvas, blueprint checkpoint, and source-sync notes.
+
+## Three-agent lanes
+
+| Agent | Lane |
+| --- | --- |
+| **Game ideas** | Orchestrator. Frames the question, routes work, and demands pushback before a rule is treated as settled. |
+| **Xi Dach Prototype Builder** | Code, simulations, and prototype changes. |
+| **Xi Dach Wiki Keeper** | [`wiki/`](wiki/INDEX.md) LLM docs. |
+
+If you are acting alone, still follow the lanes: change the prototype only against the rules, then update the wiki in the same change.
+
+## Gameplay over tech stack
+
+- Argue from hands, information, stakes, and incentives.
+- Do not pick a production language or engine to make a design point.
+- Prototype code may exist (the Canvas archive is TypeScript) because a playable sketch is useful. That sketch is not a stack decision.
+- When a rule and the prototype disagree, say so. Do not silently rewrite the wiki to match a bug, or the prototype to match a wish.
+
+## Consultant-style pushback
+
+Never blindly agree. Give independent, logical pushback.
+
+Flag, with a concrete hand or incentive:
+
+- **Game-theory leaks** — a line that pays even when the opponent plays well.
+- **Dominant strategies** — one action that is best in almost every spot, so the rest of the kit goes unused.
+- **Edge cases** — both *quắc*, 5th-card 0, two *cửa*, Lock-In timing, broke-on-min-bet, Ace values, *Ngũ Linh* vs 21.
+- **Information leaks** — tells, shoe counters, or House Spy reads that make hidden *quắc* cheap.
+- **Trick economy** — a trick that is always correct, or a counter-trick that deletes a player trick with no remaining choice.
+
+If a proposal is sound, say why, including the cost it still carries. Agreement without a reason is not useful.
+
+## Wiki sync
+
+Whenever rules, tricks, payouts, AI behavior, or algorithms change:
+
+1. Update the matching wiki page.
+2. Update [`wiki/INDEX.md`](wiki/INDEX.md) if a page is added, removed, or renamed.
+3. Add a dated entry to [`wiki/decisions-log.md`](wiki/decisions-log.md) with the trade-off.
+4. If the Canvas prototype changed, refresh [`prototype/canvas/source.canvas.tsx`](prototype/canvas/source.canvas.tsx) and the notes in [`prototype/README.md`](prototype/README.md).
+
+Wiki conventions: one topic per file, relative Markdown links, concise prose, dated decisions with trade-offs. See [`.cursor/rules/wiki-conventions.mdc`](.cursor/rules/wiki-conventions.mdc).
+
+## Verified results vs hypotheses
+
+Keep these labels apart.
+
+- **Verified** — observed in the current prototype, or measured by a named simulation (method, sample size, date, and what was held constant).
+- **Hypothesis** — a design belief, a back-of-envelope EV, or a watch-item that has not been measured.
+
+Do not write a hypothesis as a finding. Do not invent win rates, fold rates, or EV numbers. If a simulation has not been run, say that.
+
+Current status: the Canvas prototype implements the v1 loop. This repository does **not** yet contain a recorded Monte Carlo balance study.
+
+## pstack
+
+Use `poteto/pstack` as described in [`.cursor/rules/poteto-pstack.mdc`](.cursor/rules/poteto-pstack.mdc). Run `/setup-pstack` locally to configure `~/.cursor/rules/pstack-models.mdc`. Do not hardcode unverified model slugs in this repo.
+
+## Out of scope unless asked
+
+- Choosing or scaffolding a production engine.
+- Publishing a hosted web app.
+- Adding LLM bots as seat AI. Seat personalities stay deterministic or probabilistic algorithms so a later multiplayer drop-in can replace a seat without changing the rules.

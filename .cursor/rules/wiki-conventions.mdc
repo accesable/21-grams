@@ -1,0 +1,15 @@
+---
+description: LLM wiki conventions for wiki Markdown pages.
+globs: wiki/**
+alwaysApply: false
+---
+
+# Wiki conventions
+
+- One topic per Markdown file. Do not fold rules, algorithms, user stories, and decisions into a single page.
+- Cross-link with relative Markdown links from the current wiki page, such as a Rules link whose target is `rules-and-tricks.md`. Do not use bare URLs for internal pages.
+- Keep prose concise. Prefer tables for payouts, thresholds, and trick lists.
+- Date every decision entry (`YYYY-MM-DD`) and name the trade-off, including the option that lost.
+- Separate **verified** prototype or simulation facts from **hypotheses**.
+- Update `wiki/INDEX.md` whenever a page is added, removed, or renamed.
+- Use Vietnamese game terms with a short English gloss on first use in a page: *Xì Dách*, *quắc*, *cửa*, *Tố*, *Xét*, *đủ tuổi*, *Ngũ Linh*.

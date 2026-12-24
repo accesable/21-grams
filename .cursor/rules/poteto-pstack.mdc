@@ -1,0 +1,30 @@
+---
+description: Project-level poteto/pstack conventions for rigorous gameplay and prototype work.
+alwaysApply: true
+---
+
+# poteto/pstack
+
+Use `poteto/pstack` for rigorous work in this repository. The plugin skills own the full procedure; this rule only sets project conventions.
+
+## Setup
+
+- Run `/setup-pstack` locally. It detects available models, asks for a reasoning budget, and writes `~/.cursor/rules/pstack-models.mdc`.
+- Do not hardcode model slugs in this repository. Do not copy unverified slugs into wiki pages, agent docs, or project rules.
+- `inherit-parent` and `auto` are valid role values. A real slug is valid only after `/setup-pstack` (or the local session) has confirmed it is available.
+- Re-run `/setup-pstack` when models or budget should change. New sessions pick up the user rule.
+
+## Commands
+
+- **`poteto-mode` / `/poteto-mode`**: front door for rigorous work. Match a playbook, then run the other skills the steps need. Prefer this for prototype changes, rule investigations, and wiki rewrites that must stay consistent.
+- **`/sharpen`**: when a prompt is aimed at a task but not deep enough. Rewrite the prompt; do not do the task inside `/sharpen`.
+- **`/reframe`**: when the problem is still unnamed. Teach the expert terms, then rewrite the description.
+- **`/interrogate`**: when a rule, payout, or algorithm is contested. Adversaries try to break the design. Keep only findings a run or a concrete hand can prove. Report findings; do not silently "fix" the design in the review.
+- **`/swarm`**: when coverage needs parallel workers (rule edge cases, AI seat lines, trick interactions). Frame the done check first, then fan out, then aggregate.
+
+## Project fit
+
+- Gameplay questions are investigation or prototype work, not an excuse to pick an engine.
+- A contested *Tố*, Plant 0, or House counter-trick change should be interrogated against dominant strategies and edge cases before it is written into `wiki/rules-and-tricks.md`.
+- Simulation claims need a method. `/swarm` can split samples or seats; the wiki still records verified vs hypothesis.
+- Keep `wiki/` in sync after any accepted rules or algorithm change.

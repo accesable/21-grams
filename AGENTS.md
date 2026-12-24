@@ -13,8 +13,8 @@ Do not publish a web app from this repository. The Canvas prototype is a design 
 1. [`README.md`](README.md) — folder map and the four-agent workflow.
 2. [`wiki/INDEX.md`](wiki/INDEX.md) — map of every wiki page.
 3. [`wiki/rules-and-tricks.md`](wiki/rules-and-tricks.md) — v1 ruleset.
-4. [`wiki/algorithms-and-game-theory.md`](wiki/algorithms-and-game-theory.md) — AI, *Tố*, Plant 0, and Force Draw.
-5. [`wiki/open-questions-and-balance-caveats.md`](wiki/open-questions-and-balance-caveats.md) — unresolved fold, Plant 0, and Force Draw caveats.
+4. [`wiki/algorithms-and-game-theory.md`](wiki/algorithms-and-game-theory.md) — AI, *Tố*, Plant 0, and House-only *Ép Rút*.
+5. [`wiki/open-questions-and-balance-caveats.md`](wiki/open-questions-and-balance-caveats.md) — unresolved fold, Plant 0, remaining Force Draw caveats, and Short Duel edges.
 6. [`prototype/README.md`](prototype/README.md) — live canvas, blueprint checkpoint, and source-sync notes.
 
 ## Four-agent lanes
@@ -43,7 +43,7 @@ Flag, with a concrete hand or incentive:
 
 - **Game-theory leaks** — a line that pays even when the opponent plays well.
 - **Dominant strategies** — one action that is best in almost every spot, so the rest of the kit goes unused.
-- **Edge cases** — both *quắc*, 5th-card 0, two *cửa*, Lock-In timing, broke-on-min-bet, Ace values, *Ngũ Linh* vs 21.
+- **Edge cases** — both *quắc*, 5th-card 0, *Ép Rút* on a 2-card stand, Soul below the ante, Soul Burn at 1g, Ace values, *Ngũ Linh* vs 21.
 - **Information leaks** — tells, shoe counters, or House Spy reads that make hidden *quắc* cheap.
 - **Trick economy** — a trick that is always correct, or a counter-trick that deletes a player trick with no remaining choice.
 
@@ -70,7 +70,7 @@ Keep these labels apart.
 
 Do not write a hypothesis as a finding. Do not invent win rates, fold rates, or EV numbers. If a simulation has not been run, say that.
 
-Current status: the Canvas prototype implements the v1 loop. This repository does **not** yet contain a recorded Monte Carlo balance study.
+Current status: wiki v1 records the 24 Dec 2026 lock-in (2nd Door cut, House-only *Ép Rút*, Short Duel Mode, 5th-card 0 Dealer fear). The archived Canvas prototype still implements the previous loop. This repository does **not** yet contain a recorded Monte Carlo balance study.
 
 ## pstack
 

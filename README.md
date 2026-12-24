@@ -2,7 +2,7 @@
 
 *Xì Dách — Legal Cheating*
 
-Vietnamese blackjack with a legal cheating layer. The chips are soul. You sit at a four-seat table, hide a busted hand until the *Xét*, and spend a small budget of tricks to peek, swap, plant, split, or raise. The House answers with face-up counter-tricks. The run is one room: three Soul Candles, a 50-chip stack, and a 150-chip debt.
+Vietnamese blackjack with a legal cheating layer. The chips are soul. You sit at a four-seat table, hide a busted hand until the *Xét*, and spend a small budget of tricks to peek, swap, plant, or raise. The House answers with face-up counter-tricks, including *Ép Rút*. The run is Short Duel Mode: 21g of Soul against a fixed *Nhà Cái* holding 63g.
 
 The soul-as-chips fantasy is inspired by D'Arby the Gambler: the wager is the self, not a plastic stack. The look is bold and approachable, in the spirit of *Drunken Goddess Reflux* — cartoon, readable, and aimed at a broad Steam audience.
 
@@ -58,7 +58,7 @@ Owns [`wiki/`](wiki/INDEX.md).
 Owns the lightweight visual brief on [`wiki/art-and-animation.md`](wiki/art-and-animation.md).
 
 - Keeps art specs readable and cheap until *Tố*, Plant 0, and House Counter-Tricks stop moving.
-- Ties juice to rules beats: deal, Peek, Plant 0, *Tố*, *Xét*, candle burn.
+- Ties juice to rules beats: deal, Peek, Plant 0, *Tố*, *Ép Rút*, *Xét*, Soul Claimed.
 - Does not rewrite scoring, tricks, or payouts to fit a picture.
 - Hands rule-facing juice questions back to **Game ideas** before a watch-item is treated as settled.
 
@@ -66,8 +66,8 @@ Owns the lightweight visual brief on [`wiki/art-and-animation.md`](wiki/art-and-
 
 1. Read [`wiki/vision-and-pillar.md`](wiki/vision-and-pillar.md) for the pitch.
 2. Read [`wiki/rules-and-tricks.md`](wiki/rules-and-tricks.md) for the v1 ruleset.
-3. Read [`wiki/algorithms-and-game-theory.md`](wiki/algorithms-and-game-theory.md) for AI seats, *Tố*, Plant 0, and Force Draw.
-4. Read [`wiki/open-questions-and-balance-caveats.md`](wiki/open-questions-and-balance-caveats.md) for unresolved fold, Plant 0, and Force Draw caveats.
+3. Read [`wiki/algorithms-and-game-theory.md`](wiki/algorithms-and-game-theory.md) for AI seats, *Tố*, Plant 0, and House-only *Ép Rút*.
+4. Read [`wiki/open-questions-and-balance-caveats.md`](wiki/open-questions-and-balance-caveats.md) for unresolved fold, Plant 0, remaining Force Draw caveats, and Short Duel edges.
 5. Read [`wiki/art-and-animation.md`](wiki/art-and-animation.md) for the lightweight visual and juice direction.
 6. Play or inspect the prototype from [`prototype/README.md`](prototype/README.md).
 7. When a rule or algorithm changes, update the wiki in the same change and add a dated decision.

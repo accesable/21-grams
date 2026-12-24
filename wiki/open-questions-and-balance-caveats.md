@@ -4,33 +4,35 @@ Unresolved trade-offs for **21 Grams** (*Xì Dách — Legal Cheating*). Settled
 
 This page keeps watch-items visible. It does **not** change the v1 kit. Claims are labeled **verified** (prototype source read on 24 Dec 2026) or **hypothesis**. No Monte Carlo study is recorded in this repository.
 
+Locked-in on 24 Dec 2026: 2nd Door and *Khóa Cửa* are cut; House-only *Ép Rút* is in v1; Short Duel Mode replaces the candle ladder; Dealer AI is specified to fear a visible 5th-card 0. Remaining gaps stay here.
+
 ## Raise (*Tố*) — fold, 50% vs 100%, and the missed asymmetry
 
 ### Fold ends the hand
 
-**Fold** means refuse the raise and end that hand immediately. The House does not get a post-fold "reconsideration." A House fold to a player raise pays the player half the original bet and skips the *Xét*. A player fold to a House raise loses half the original bet and skips the *Xét*. **Verified** in [`prototype/canvas/source.canvas.tsx`](../prototype/canvas/source.canvas.tsx): `dealerFold` and `youFold` settle at once.
+**Fold** means refuse the raise and end that hand immediately. The House does not get a post-fold "reconsideration." A House fold to a player raise pays the player half the original ante and skips the *Xét*. A player fold to a House raise loses half the original ante and skips the *Xét*. **Verified** in [`prototype/canvas/source.canvas.tsx`](../prototype/canvas/source.canvas.tsx): `dealerFold` and `youFold` settle at once. Short Duel folds are 1g, 2g, and 3g.
 
 ### Why 50% fold, not 100%
 
 | Policy | What it does | Cost |
 | --- | --- | --- |
-| **100% fold** when raised | Every raise collects the fold payout if the House always lays down. | Creates a strictly dominant **"always raise on 20–21"** strategy. Trap-quietly (+10) vs raise-greedily (+5 / +20) stops being a mind game. |
+| **100% fold** when raised | Every raise collects the fold payout if the House always lays down. | Creates a strictly dominant **"always raise on 20–21"** strategy. Trap-quietly vs raise-greedily stops being a mind game. |
 | **50% fold** | Half the time a raise is called and goes to the *Xét*. | Preserves that trap-vs-raise choice. Cost: a busted hand can still cash a fold, and a busted player facing a House raise can buy a half-stake exit. |
 
-v1 stays **not** 100% fold. The prototype House uses a strength-based call curve in `dealerAnswersRaise`, not a flat 50% fold. Whether that curve actually avoids "always raise 20–21" is a **hypothesis**. Detail: [algorithms](algorithms-and-game-theory.md).
+v1 stays **not** 100% fold. The archived prototype House uses a strength-based call curve in `dealerAnswersRaise`, not a flat 50% fold. Whether that curve actually avoids "always raise 20–21" is a **hypothesis**. Detail: [algorithms](algorithms-and-game-theory.md).
 
 ### Post-raise House draw pressure (one-way)
 
-Because the House draws **after** the raise window, a player raise gives the House a 3-way choice: fold (pays the player half the original bet, +5 to the player on a 10-chip stake), call and stand, or call and draw aggressively and risk *quắc*. Current prototype tuning in `runDealerStep` (**verified**): 80% hit on 16, 55% on 17, 20% on 18 vs a **2-card** raise. The extra draw is suppressed if *House Spy* saw a weak card still in the raised hand.
+Because the House draws **after** the raise window, a player raise gives the House a 3-way choice: fold (pays the player half the original ante), call and stand, or call and draw aggressively and risk *quắc*. Current archived prototype tuning in `runDealerStep` (**verified**): 80% hit on 16, 55% on 17, 20% on 18 vs a **2-card** raise. The extra draw is suppressed if *House Spy* saw a weak card still in the raised hand.
 
 ### Missed / asymmetric caveat
 
-This draw-pressure logic only works one way. When the **House** raises the **player**, the player has already finished drawing. A busted (*quắc*) player who folds for −5 on a 10-chip stake still gets a 50% bailout discount instead of losing −10 at the *Xét*. The House cannot pressure that player to take another card.
+This draw-pressure logic only works one way. When the **House** raises the **player**, the player has already finished drawing. A busted (*quắc*) player who folds for half the ante still gets a 50% bailout discount instead of losing the full ante at the *Xét*. The House cannot pressure that player to take another card.
 
 Open options, none chosen:
 
 1. Keep the symmetric 50% fold payout in both directions.
-2. Tighten the player-fold penalty to about **75%** of the original bet when the House raises.
+2. Tighten the player-fold penalty to about **75%** of the original ante when the House raises.
 3. Move to **100% fold**, and make *Tố* cost **1 Trick**, so automatic 20–21 raises spend budget.
 
 Until one of those is chosen, treat the House-raise bailout as an open leak. See [algorithms](algorithms-and-game-theory.md).
@@ -50,31 +52,56 @@ Taking a visible 0 as the **5th card** telegraphs "1.5× *Ngũ Linh*." On a rais
 
 ### Open prototype / balance gaps
 
-**(a) Guaranteed 1.5× *Ngũ Linh* without Burn Top.** Without *Burn Top*, Plant 0 on any 4-card hand that is still ≤ 21 is a guaranteed 1.5× *Ngũ Linh*, because the 0 adds a fifth card and 0 points. Watch for a dominant strategy in playtests. Possible fixes, none chosen: a planted 0 does **not** count toward *Ngũ Linh*, or Plant 0 is limited to once per table or run. Frequency and EV are **hypotheses** until measured.
+**(a) Guaranteed 1.5× *Ngũ Linh* without Burn Top.** Without *Burn Top*, Plant 0 on any 4-card hand that is still ≤ 21 is a guaranteed 1.5× *Ngũ Linh*, because the 0 adds a fifth card and 0 points. Watch for a dominant strategy in playtests. Possible fixes, none chosen: a planted 0 does **not** count toward *Ngũ Linh*, or Plant 0 is limited to once per run. Frequency and EV are **hypotheses** until measured.
 
-**(b) Dealer AI does not yet fear a visible 5th-card 0.** `dealerAnswersRaise` only applies a −10% call-rate adjustment for any 4–5 card hand. It does **not** specifically fear a visible 5th-card 0. **Verified** in source. A human House would fold more often to that picture. Until the AI does, fake *Ngũ Linh* bluffs may be under-punished. **Hypothesis.**
+**(b) Dealer AI 5th-card 0 fear: specified for v1, canvas still lagging.** Locked-in v1: `dealerAnswersRaise` specifically fears a visible 5th-card 0, so fake-*Ngũ Linh* bluffs can work against the AI Dealer. The archived source read on 24 Dec 2026 still only applies a −10% call-rate adjustment for any 4–5 card hand. **Verified** canvas lag. The previous "unimplemented design gap" is closed as a v1 spec. The remaining work is prototype sync. Fake-*Ngũ Linh* EV after the fear lands is a **hypothesis**.
 
-Burn Top always answers Plant 0 when that House trick is live. The leak is the rounds where Burn Top is absent, especially Table 1.
+Burn Top always answers Plant 0 when that House trick is live. The leak is the rounds where Burn Top is absent.
 
-## Force Draw (*Ép Rút*) — counterplay and four caveats
+## Force Draw (*Ép Rút*) — adopted narrow House trigger; general Force Draw still out
 
-Force Draw is **not** in the v1 kit. Reactive counterplay (**Plant 0**, **Peek**, **Swap**) can turn Force Draw into a resource fight. That is the best argument for adding it. Four caveats still have to be weighed **before** adding it:
+v1 adopts the **House-only anti-*dằn-dơ*** shape:
+
+- Fourth *Chiêu Nhà Cái*, replacing *Khóa Cửa*.
+- Naturals *Xì Dách* and *Xì Bàng* are immune.
+- If active, a stand on exactly 2 cards forces 1 draw from the top of the shoe, with no reaction prompt.
+- Pre-counter on the player's turn: *Soi Nọc*, *Cài Lá 0*, or a voluntary 3rd card.
+
+Player-to-player Force Draw and a general player Force Draw stay **out of v1**. The four caveats still block those wider shapes:
 
 1. **Target problem.** In *Xì Dách* you only compete against the *Nhà Cái*, not other players. Forcing the Coward or the Maniac rarely changes the human payout.
-2. **Turn-order / reaction-window bloat.** A force needs a timing window, a target, and a response. Extra `if/else` windows slow the one-room loop.
-3. **Defensive trick hoarding.** Players hold 1 Trick every round as insurance against being forced.
-4. **Overlap with *Tố*.** Raise already pressures the House to draw via psychology. Force Draw would push the same House draw more directly.
+2. **Turn-order / reaction-window bloat.** A general force needs a timing window, a target, and a response. The adopted House trigger avoids that prompt.
+3. **Defensive trick hoarding.** Players may hold 1 Trick as insurance against being forced.
+4. **Overlap with *Tố*.** Raise already pressures the House to draw via psychology. A player Force Draw would push the same House draw more directly.
 
-Viable **narrow** versions, if Force Draw is ever added:
+Still out of v1, even as a later candidate:
 
-- A **Peek + Force Draw** 2-trick combo against the House. Peek is already countered by *Burn Top*; the forced House draw is already answerable by *House Swap*. No new reaction phase is required.
-- A **House-only** anti-*dằn-dơ* trigger on 2-card stands, aimed at stalling rather than a free player combat trick.
+- A **Peek + Force Draw** 2-trick combo against the House. Peek is already countered by *Burn Top*; the forced House draw is already answerable by *House Swap*.
 
-v1 decision: leave Force Draw out. See [decisions log](decisions-log.md).
+### Watch-items on the adopted *Ép Rút*
 
-## Other watch-items already on the algorithms page
+These are **hypotheses**. No sim has been run.
+
+- The locked wording triggers on **exactly 2 cards**, not only on a low *dằn dơ* total. A made 18–21 that is not a natural would also be forced to draw. That may be wider than an anti-stall rule.
+- Swap is not listed as a pre-counter. After the forced card arrives, Swap timing is unspecified.
+- Whether *Ép Rút* is always live, or drawn from the four-trick House pool, is unspecified. The archived canvas still deals 1 or 2 House tricks by table.
+- Whether *Ép Rút* also fires on Coward and Maniac 2-card stands is unspecified.
+
+## Short Duel Mode — unspecified edges
+
+Locked-in numbers are on [rules and tricks](rules-and-tricks.md). These edges were not named in the 24 Dec 2026 lock-in:
+
+- What happens when Soul is below the current ante, including Sudden Death 6g.
+- Whether Coward and Maniac Soul wins drain the 63g Dealer, or only the human's hands move Dealer Soul.
+- When the +1 Trick recharge is granted: end of the hand, or start of the next hand.
+- Whether *Tố* spends a Trick under the new 2-to-3 budget. The archived prototype does not spend a Trick on *Tố*.
+- How many House Counter-Tricks are live each Short Duel hand, now that chip-band tables are gone.
+- Whether Soul Burn can be used after a forced *Ép Rút* draw, or only before the stand.
+
+## Other watch-items
 
 - Whether 80% House hits on 16 after a called raise farms House busts from made player hands.
-- Table 1 vs Table 3 run-win rate from 50 chips, 3 candles, target 150.
+- Short Duel run-win rate from 21g vs 63g, with and without Soul Burn.
+- The archived Canvas prototype still implements 2nd Door, *Khóa Cửa*, candles, 50 → 150, and the old `dealerAnswersRaise` curve. Wiki v1 and the sketch currently disagree. See [prototype notes](../prototype/README.md).
 
 Those stay hypotheses until a named sim is written down on [algorithms](algorithms-and-game-theory.md).

@@ -48,6 +48,8 @@ Blueprint checkpoint: `acf5bda6645942c6a4`.
 
 **Rejected.** All tricks from hand 1, and an unlimited trick hand. Both raise skill ceiling and bury the first-run teach.
 
+**Superseded 2026-12-24.** 2nd Door is cut. The v1 kit is four Player Tricks. Short Duel trick economy replaces two uses per round. See the 24 Dec entries below.
+
 ---
 
 ## 2026-12-23 — Raise fold rate: not 100%
@@ -70,6 +72,8 @@ Blueprint checkpoint: `acf5bda6645942c6a4`.
 
 **Rejected.** A single table with one stack and no lives. Simpler, weaker session shape.
 
+**Superseded 2026-12-24.** Short Duel Mode replaces candles, the 50 → 150 climb, and the three chip-band tables. See the 24 Dec Short Duel entry below.
+
 ---
 
 ## 2026-12-24 — House Counter-Tricks, face-up
@@ -79,6 +83,8 @@ Blueprint checkpoint: `acf5bda6645942c6a4`.
 **Trade-off.** Player tricks without House answers become dominant. Face-up counters keep cheating legal and readable. The cost is more rules on later tables, and Lock-In specifically taxes a slow Swap Bets.
 
 **Rejected.** Hidden House cheating. Stronger paranoia, worse fairness and teachability.
+
+**Superseded 2026-12-24.** Lock-In is cut with 2nd Door. The fourth House trick is now *Ép Rút*. Face-up House cheating stays. See the 24 Dec *Ép Rút* entry below.
 
 ---
 
@@ -96,7 +102,7 @@ Blueprint checkpoint: `acf5bda6645942c6a4`.
 
 **Decision.** Keep Plant 0 as a visible 0 on the shoe. Allow early plants and 5th-card fake *Ngũ Linh* bluffs. Do not remove the trick in v1.
 
-**Trade-off.** Plant 0 is the loudest cheat and the best *Ngũ Linh* setup. A planted 0 scores 0, so it cannot rescue a *quắc* total. A visible 5th-card 0 telegraphs 1.5× *Ngũ Linh*, so a smart House should fold; on a busted 4-card hand that same picture is a fake *Ngũ Linh* bluff that wants the fold without a flip. Early plants (3rd/4th card) keep later real draws unreadable. Watch-items: without Burn Top, Plant 0 on any 4-card hand ≤ 21 is a guaranteed 1.5× *Ngũ Linh*; `dealerAnswersRaise` only applies −10% call rate for any 4–5 card hand and does not yet specifically fear a visible 5th-card 0. Possible later fixes, not chosen: planted 0 does not count toward *Ngũ Linh*, or Plant 0 once per table/run. See [open questions](open-questions-and-balance-caveats.md).
+**Trade-off.** Plant 0 is the loudest cheat and the best *Ngũ Linh* setup. A planted 0 scores 0, so it cannot rescue a *quắc* total. A visible 5th-card 0 telegraphs 1.5× *Ngũ Linh*, so a smart House should fold; on a busted 4-card hand that same picture is a fake *Ngũ Linh* bluff that wants the fold without a flip. Early plants (3rd/4th card) keep later real draws unreadable. Watch-items: without Burn Top, Plant 0 on any 4-card hand ≤ 21 is a guaranteed 1.5× *Ngũ Linh*. Possible later fixes, not chosen: planted 0 does not count toward *Ngũ Linh*, or Plant 0 once per run. The 5th-card 0 AI fear was later specified on 24 Dec 2026. See [open questions](open-questions-and-balance-caveats.md).
 
 **Rejected.** Hidden planted cards, or Plant 0 only on cards 3–4. Hidden plants are stronger and less fair. A timing ban would cut the best bluff.
 
@@ -109,6 +115,8 @@ Blueprint checkpoint: `acf5bda6645942c6a4`.
 **Trade-off.** Reactive counterplay (Plant 0, Peek, Swap) could turn Force Draw into a resource fight. Four caveats still block a v1 add: target problem (you only compete against the *Nhà Cái*); turn-order / reaction-window bloat; defensive trick hoarding; overlap with *Tố*. Possible later shapes: a Peek + Force Draw 2-trick combo against the House (already countered by Burn Top / House Swap, no new reaction phase), or a House-only anti-*dằn-dơ* trigger on 2-card stands.
 
 **Rejected for now.** Adding Force Draw as a sixth player trick. Revisit only with evidence that *Tố* plus raise pressure cannot make the House draw. See [open questions](open-questions-and-balance-caveats.md).
+
+**Superseded in part 2026-12-24.** The House-only anti-*dằn-dơ* shape is now adopted as *Ép Rút*. Player-to-player and general Force Draw stay out. See the later 24 Dec *Ép Rút* entry.
 
 ---
 
@@ -134,9 +142,9 @@ Blueprint checkpoint: `acf5bda6645942c6a4`.
 
 ## 2026-12-24 — Official title: 21 Grams
 
-**Decision.** The official game and repository name is **21 Grams** (`21-grams`). The subtitle remains ***Xì Dách — Legal Cheating***. Chips and candles read as soul: a soul-as-chips gambling theme inspired by D'Arby the Gambler.
+**Decision.** The official game and repository name is **21 Grams** (`21-grams`). The subtitle remains ***Xì Dách — Legal Cheating***. Chips read as soul: a soul-as-chips gambling theme inspired by D'Arby the Gambler.
 
-**Trade-off.** A short title travels better on a store page than the rules subtitle alone. The subtitle still tells a *Xì Dách* player what the hand is. The soul theme raises the stakes of the 50 → 150 climb; it must not bury the card rules.
+**Trade-off.** A short title travels better on a store page than the rules subtitle alone. The subtitle still tells a *Xì Dách* player what the hand is. The soul theme raises the stakes of the run; it must not bury the card rules. Short Duel Mode later restated those stakes as 21g vs 63g.
 
 **Rejected.** Shipping under the subtitle alone, or renaming the card game away from *Xì Dách*.
 
@@ -144,7 +152,7 @@ Blueprint checkpoint: `acf5bda6645942c6a4`.
 
 ## 2026-12-24 — Initial art and animation direction
 
-**Decision.** Adopt a bold, approachable cartoon look inspired by *Drunken Goddess Reflux*: ink outlines, cel-shading, warm candlelit table, cyan/gold Soul Chips and Soul Candles. Animate with low-scope 2D puppet / expression-swap rigs, squash-and-stretch, hit-stop, camera punch-ins, and comic flashes. Full brief: [art and animation](art-and-animation.md).
+**Decision.** Adopt a bold, approachable cartoon look inspired by *Drunken Goddess Reflux*: ink outlines, cel-shading, warm candlelit table, cyan/gold Soul grams. Animate with low-scope 2D puppet / expression-swap rigs, squash-and-stretch, hit-stop, camera punch-ins, and comic flashes. Full brief: [art and animation](art-and-animation.md). Soul Candles as lives were later retired with Short Duel Mode; the candlelit room remains atmosphere.
 
 **Trade-off.** A readable Steam-facing cartoon sells the table to a broad audience and stays cheap to produce. The cost is less painterly atmosphere, and juice that must wait on rules that are still moving.
 
@@ -169,3 +177,43 @@ Blueprint checkpoint: `acf5bda6645942c6a4`.
 **Trade-off.** Naming Coding & Tech and Art & Animation matches how the work actually splits, including phone vs desktop prototype access. The cost is a fourth lane to keep from drifting, and art still cannot rewrite rules.
 
 **Rejected.** Keeping the older three-agent names (*Xi Dach Prototype Builder*, *Xi Dach Wiki Keeper*) and leaving art as an unowned page.
+
+---
+
+## 2026-12-24 — 2nd Door cut for v1
+
+**Decision.** Cut 2nd Door (*Mở Cửa Phụ* + *Đổi Cược*) from v1. The soul-gambling duel is strictly 1 hand vs the Dealer's 1 hand. The player core kit is four tricks: *Soi Nọc* (Peek), *Tráo Bài* (Swap), *Cài Lá 0* (Plant 0), and *Tố* (Raise).
+
+**Trade-off.** Cutting the second hand removes dual-hand UI and state complexity, and it keeps hidden information on one *cửa*. The cost is a smaller cheating fantasy: no second bet to open, and no Swap Bets puzzle. 2nd Door may return later as an optional boss or high-stakes table modifier.
+
+**Rejected.** Keeping 2nd Door in the v1 kit. Richer table play, heavier dual-hand state.
+
+---
+
+## 2026-12-24 — *Khóa Cửa* replaced by House-only *Ép Rút*
+
+**Decision.** Replace Lock-In (*Khóa Cửa*) with House-only Force Draw (*Ép Rút*). The face-up *Chiêu Nhà Cái* set is *Đốt Bài* (Burn Top), *Soi 1 Lá* (House Spy), *Tráo Nọc* (House Swap), and *Ép Rút*. Natural *Xì Dách* and *Xì Bàng* are immune. If *Ép Rút* is active and a player stands on exactly 2 cards, it triggers automatically and forces 1 draw from the top of the shoe. There is no reaction prompt. The player pre-counters on their turn with *Soi Nọc*, *Cài Lá 0*, or a voluntary 3rd card.
+
+**Trade-off.** Lock-In had nothing left to tax after 2nd Door was cut. The narrow House-only anti-*dằn-dơ* trigger gives the House a fourth face-up answer without adding a player Force Draw. The cost is a wider trigger than a low-total stall: the locked wording fires on any 2-card stand that is not a natural, including a made 20. Player-to-player and general Force Draw stay out because the four caveats still apply: target problem, reaction-window bloat, defensive trick hoarding, and overlap with *Tố*.
+
+**Rejected.** Keeping *Khóa Cửa* after 2nd Door was cut. Adding Force Draw as a player trick. Both were the losing options.
+
+---
+
+## 2026-12-24 — Short Duel Mode locked for v1
+
+**Decision.** Single-player v1 uses Break the House with a fixed *Nhà Cái*. You, Coward, and Maniac start with **21g** Soul each. The Dealer starts with **63g**. Hit 0g: Soul Claimed, eliminated, Game Over for the player. Drain the Dealer to 0g while alive: Victory. Antes escalate: hands 1–3 **2g** (raise **4g**, fold **1g**); hands 4–6 **4g** (raise **8g**, fold **2g**); hand 7+ Sudden Death **6g** (raise **12g**, fold **3g**). Trick economy: start with **2 Tricks**, **+1 Trick per hand**, cap **3**. Soul Burn on your turn, while Soul > 1g and Tricks < 3: **−1g** Soul for **+1 Trick**.
+
+**Trade-off.** A fixed House stack and even antes make the run a short soul duel with integer 50% folds. Slow trick recharge plus Soul Burn keeps cheating scarce and lets Soul buy tempo. The cost is a harsher late run, and several edges still unnamed: Soul below the ante, side-seat drain of the Dealer, recharge timing, and whether *Tố* spends a Trick. Rotating *Nhà Cái* is saved for later multiplayer. The previous candle / 50 → 150 / three-table climb is retired for v1.
+
+**Rejected.** Keeping 3 candles, 50 chips, refill to 40, target 150, and chip-band tables. That climb is a longer session with extra lives. Also rejected for v1: rotating *Nhà Cái*.
+
+---
+
+## 2026-12-24 — Dealer AI fears a visible 5th-card 0
+
+**Decision.** `dealerAnswersRaise` specifically fears a visible 5th-card **0**, the telegraphed 1.5× *Ngũ Linh* picture. Fake-*Ngũ Linh* bluffs are then viable against the AI Dealer, because the intended answer is a fold without a flip.
+
+**Trade-off.** The AI now matches the Plant 0 bluff the rules already allow. The cost is a sharper fold on a loud picture, which can make a real 5th-card 0 *Ngũ Linh* collect the fold payout more often. That EV is unmeasured. The archived canvas read on 24 Dec 2026 still lacks this special case and only applies −10% for any 4–5 card hand. Wiki v1 records the fear as specified. Prototype sync remains open.
+
+**Rejected.** Leaving the −10% any-4–5-card adjustment as the only *Ngũ Linh* read. That under-reads the loudest Plant 0 bluff.

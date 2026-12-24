@@ -6,9 +6,9 @@ This page supersedes the earlier pit-boss / human-cast / non-waifu brief. Ink ou
 
 ## Target engine and art pipeline
 
-**Godot** is locked as the target engine for the real Steam build. The web Canvas prototype remains the fast gameplay and rule-iteration sketch. This repository still archives that Canvas module; it does not yet contain the Godot project.
+**Godot** is locked as the target engine for the real Steam build. The web Canvas prototype remains the fast gameplay and rule-iteration sketch. This repository archives that Canvas module and also holds a Godot 4.8 GDScript project at [`game/project.godot`](../game/project.godot). The current Godot scene is a Demon Dealer animation demo, not the full table.
 
-The v1 Demon Dealer bust kit lives in [`assets/characters/demon-dealer/`](../assets/characters/demon-dealer/): four brooch-aligned 512×512 RGBA stages, a checkerboard alignment preview, [`puppet-spec.json`](../assets/characters/demon-dealer/puppet-spec.json), and [`slice_sprites.py`](../assets/characters/demon-dealer/slice_sprites.py). Those four PNGs are complete busts. Separate `WingSprite` art is still unsliced.
+The v1 Demon Dealer bust kit lives in [`game/assets/characters/demon-dealer/`](../game/assets/characters/demon-dealer/): four brooch-aligned 512×512 RGBA stages, a checkerboard alignment preview, [`puppet-spec.json`](../game/assets/characters/demon-dealer/puppet-spec.json), and [`slice_sprites.py`](../game/assets/characters/demon-dealer/slice_sprites.py). Those four PNGs are complete busts. Separate `WingSprite` art is still unsliced. The demo scene is [`game/scenes/DemonDealerDemo.tscn`](../game/scenes/DemonDealerDemo.tscn): keys `1`–`4` switch Dealer stages; `Space` / `Enter` play *Tố! Slam*.
 
 Art pipeline for the Steam build:
 
@@ -113,7 +113,7 @@ Other tricks (Swap, House Spy) reuse the same kit: a face, a small flash, card o
 
 ## Scope discipline
 
-- Godot is the Steam target. Do not scaffold the Godot project in this repository unless a later task asks for it. Keep iterating rules on the Canvas prototype.
+- Godot is the Steam target. The Godot 4.8 project lives in [`game/`](../game/project.godot). Keep iterating rules on the Canvas prototype. Do not treat the Demon Dealer animation demo as the playable table.
 - Prefer the one reusable `CharacterPuppet` kit over character-specific animation systems.
 - Theme is locked. Facial aesthetics can change later by swapping PNGs; do not reopen the masquerade direction to polish a face.
 - Wiki rules are the v1 source of truth. The archived Canvas prototype still runs the previous loop and does not implement this art lock. Art notes follow the rules; they do not rewrite them.

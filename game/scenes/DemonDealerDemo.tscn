@@ -1,0 +1,266 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/DemonDealerDemo.gd" id="1_demo"]
+[ext_resource type="PackedScene" path="res://scenes/CharacterPuppet.tscn" id="2_puppet"]
+
+[sub_resource type="Gradient" id="Gradient_bg"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(0.125, 0.105, 0.16, 1, 0.055, 0.06, 0.078, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bg"]
+gradient = SubResource("Gradient_bg")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.32)
+fill_to = Vector2(0.5, 1)
+
+[sub_resource type="Gradient" id="Gradient_table"]
+offsets = PackedFloat32Array(0, 0.75, 1)
+colors = PackedColorArray(0.16, 0.2, 0.19, 1, 0.09, 0.12, 0.12, 1, 0.09, 0.12, 0.12, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_table"]
+gradient = SubResource("Gradient_table")
+width = 512
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.07, 0.075, 0.095, 0.88)
+border_width_top = 1
+border_color = Color(0.45, 0.92, 1, 0.18)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
+bg_color = Color(0.14, 0.15, 0.19, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.35, 0.37, 0.45, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+bg_color = Color(0.2, 0.22, 0.28, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.45, 0.92, 1, 0.6)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_pressed"]
+bg_color = Color(0.12, 0.3, 0.36, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.45, 0.92, 1, 0.9)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slam"]
+bg_color = Color(0.55, 0.1, 0.16, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.95, 0.35, 0.4, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 22.0
+content_margin_top = 8.0
+content_margin_right = 22.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slam_hover"]
+bg_color = Color(0.72, 0.14, 0.2, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.6, 0.62, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 22.0
+content_margin_top = 8.0
+content_margin_right = 22.0
+content_margin_bottom = 8.0
+
+[node name="DemonDealerDemo" type="Node2D"]
+script = ExtResource("1_demo")
+
+[node name="Background" type="TextureRect" parent="."]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_bg")
+expand_mode = 1
+
+[node name="Table" type="TextureRect" parent="."]
+offset_left = -160.0
+offset_top = 470.0
+offset_right = 1440.0
+offset_bottom = 760.0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_table")
+expand_mode = 1
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+
+[node name="StageAnchor" type="Node2D" parent="."]
+position = Vector2(640, 392)
+
+[node name="CharacterPuppet" parent="StageAnchor" instance=ExtResource("2_puppet")]
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Title" type="Label" parent="HUD"]
+offset_left = 28.0
+offset_top = 20.0
+offset_right = 600.0
+offset_bottom = 52.0
+theme_override_colors/font_color = Color(0.85, 0.8, 0.7, 1)
+theme_override_font_sizes/font_size = 24
+text = "21 Grams · Demon Dealer"
+
+[node name="StageLabel" type="Label" parent="HUD"]
+unique_name_in_owner = true
+offset_left = 28.0
+offset_top = 56.0
+offset_right = 700.0
+offset_bottom = 88.0
+theme_override_colors/font_color = Color(0.45, 0.92, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "Stage 1 · Masked Neutral"
+
+[node name="MoodLabel" type="Label" parent="HUD"]
+unique_name_in_owner = true
+offset_left = 28.0
+offset_top = 90.0
+offset_right = 800.0
+offset_bottom = 114.0
+theme_override_colors/font_color = Color(0.7, 0.72, 0.78, 1)
+theme_override_font_sizes/font_size = 16
+text = "Calm, unreadable. Wings folded."
+
+[node name="Controls" type="PanelContainer" parent="HUD"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -92.0
+offset_right = -24.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Row" type="HBoxContainer" parent="HUD/Controls"]
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Stage1Button" type="Button" parent="HUD/Controls/Row"]
+unique_name_in_owner = true
+focus_mode = 0
+toggle_mode = true
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_btn_pressed")
+text = "1: Masked Neutral"
+
+[node name="Stage2Button" type="Button" parent="HUD/Controls/Row"]
+unique_name_in_owner = true
+focus_mode = 0
+toggle_mode = true
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_btn_pressed")
+text = "2: Cold Disgust"
+
+[node name="Stage3Button" type="Button" parent="HUD/Controls/Row"]
+unique_name_in_owner = true
+focus_mode = 0
+toggle_mode = true
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_btn_pressed")
+text = "3: Monstrous Yandere"
+
+[node name="Stage4Button" type="Button" parent="HUD/Controls/Row"]
+unique_name_in_owner = true
+focus_mode = 0
+toggle_mode = true
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_btn_pressed")
+text = "4: Unmasked Human"
+
+[node name="Spacer" type="Control" parent="HUD/Controls/Row"]
+custom_minimum_size = Vector2(24, 0)
+
+[node name="SlamButton" type="Button" parent="HUD/Controls/Row"]
+unique_name_in_owner = true
+focus_mode = 0
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_slam")
+theme_override_styles/hover = SubResource("StyleBoxFlat_slam_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_slam_hover")
+text = "Tố! Slam  (Space)"
+
+[node name="Hint" type="Label" parent="HUD"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -420.0
+offset_top = 24.0
+offset_right = -28.0
+offset_bottom = 48.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.55, 0.57, 0.64, 1)
+theme_override_font_sizes/font_size = 14
+text = "Keys 1–4: stages · Space / Enter: Tố! Slam"
+horizontal_alignment = 2

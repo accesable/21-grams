@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/CharacterPuppet.gd" id="1_puppet"]
+[ext_resource type="Texture2D" path="res://assets/characters/demon-dealer/stage1_masked_neutral.png" id="2_stage1"]
+
+[node name="CharacterPuppet" type="Node2D"]
+script = ExtResource("1_puppet")
+
+[node name="WingSprite" type="Sprite2D" parent="."]
+z_index = -1
+centered = false
+offset = Vector2(-256, -300)
+
+[node name="BodySprite" type="Sprite2D" parent="."]
+centered = false
+offset = Vector2(-256, -300)
+texture = ExtResource("2_stage1")
+
+[node name="CrossfadeSprite" type="Sprite2D" parent="BodySprite"]
+centered = false
+offset = Vector2(-256, -300)
+modulate = Color(1, 1, 1, 0)
+
+[node name="HeadPivot" type="Marker2D" parent="."]
+
+[node name="FaceSprite" type="Sprite2D" parent="HeadPivot"]
+centered = false
+offset = Vector2(-256, -300)
+
+[node name="HandPivot" type="Marker2D" parent="."]
+position = Vector2(0, 166)
+
+[node name="HandSprite" type="Sprite2D" parent="HandPivot"]
+centered = false
+offset = Vector2(-256, -300)
+
+[node name="FXAnchor" type="Marker2D" parent="."]
+position = Vector2(0, -150)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]

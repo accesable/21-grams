@@ -138,6 +138,8 @@ Blueprint checkpoint: `acf5bda6645942c6a4`.
 
 **Rejected.** Scaffolding a React, Unity, Godot, or Rust app in this first repository.
 
+**Superseded in part 2026-12-24.** Godot is now locked as the Steam-build target engine. This repository still does not publish a web app, and the Canvas prototype remains the fast gameplay / rule-iteration sketch. See the later 24 Dec Godot pipeline entry.
+
 ---
 
 ## 2026-12-24 — Official title: 21 Grams
@@ -158,6 +160,8 @@ Blueprint checkpoint: `acf5bda6645942c6a4`.
 
 **Rejected.** A niche illustration style that would narrow the audience, and a high-scope frame-animation pipeline before the core rules stabilize. Art specs stay lightweight until then.
 
+**Superseded in part 2026-12-24.** Ink outlines, cel-shading, the candlelit table, cyan Soul light, puppet parts, squash-and-stretch, hit-stop, camera punch-ins, and comic flashes stay. The pit-boss / human-cast / non-waifu / *Drunken Goddess Reflux* audience line is retired. See the later 24 Dec masquerade visual-direction entry.
+
 ---
 
 ## 2026-12-24 — Open questions page for unresolved caveats
@@ -172,7 +176,7 @@ Blueprint checkpoint: `acf5bda6645942c6a4`.
 
 ## 2026-12-24 — Four-agent workflow, including Art & Animation
 
-**Decision.** The project roster is four named agents: **Game ideas** (orchestrator), **21 Grams Coding & Tech** (dual-mode: local Mac clone on desktop, CloudAgent on phone), **21 Grams Wiki Keeper** (owns [`wiki/`](INDEX.md)), and **21 Grams Art & Animation** (owns the lightweight visual brief on [art and animation](art-and-animation.md)). Roster: [README](../README.md).
+**Decision.** The project roster is four named agents: **Game ideas** (orchestrator), **21 Grams Coding & Tech** (dual-mode: local Mac clone on desktop, CloudAgent on phone), **21 Grams Wiki Keeper** (owns [`wiki/`](INDEX.md)), and **21 Grams Art & Animation** (owns the visual brief on [art and animation](art-and-animation.md)). Roster: [README](../README.md).
 
 **Trade-off.** Naming Coding & Tech and Art & Animation matches how the work actually splits, including phone vs desktop prototype access. The cost is a fourth lane to keep from drifting, and art still cannot rewrite rules.
 
@@ -217,3 +221,23 @@ Blueprint checkpoint: `acf5bda6645942c6a4`.
 **Trade-off.** The AI now matches the Plant 0 bluff the rules already allow. The cost is a sharper fold on a loud picture, which can make a real 5th-card 0 *Ngũ Linh* collect the fold payout more often. That EV is unmeasured. The archived canvas read on 24 Dec 2026 still lacks this special case and only applies −10% for any 4–5 card hand. Wiki v1 records the fear as specified. Prototype sync remains open.
 
 **Rejected.** Leaving the −10% any-4–5-card adjustment as the only *Ngũ Linh* read. That under-reads the loudest Plant 0 bluff.
+
+---
+
+## 2026-12-24 — Godot target engine and CharacterPuppet sliced-PNG pipeline
+
+**Decision.** Lock **Godot** as the target engine for the real Steam build. Keep the web Canvas prototype for fast gameplay and rule iteration. Steam art pipeline: sliced fixed-canvas transparent PNGs animated with Godot `AnimationPlayer` and `Tween`s. One reusable `CharacterPuppet` scene: `BodySprite`; collar-anchored `HeadPivot` / `FaceSprite`; `HandPivot` / `HandSprite`; and a separate 2D lighting layer for glowing Soul Chips and Candles. Modular black-gloved hand-pose sprites cover card draw / flick, fist slam onto a glowing cyan Soul Chip (Raise / *Tố* / heavy bet impact), and fingers conjuring or pinching a cyan soul wisp (Soul Burn / trick cast). Full brief: [art and animation](art-and-animation.md).
+
+**Trade-off.** A named Steam engine plus one puppet scene keeps production aimed at a shippable client without throwing away the Canvas sketch that still iterates rules. The cost is two artifacts to keep honest: wiki rules, Canvas loop, and later Godot presentation can drift. This repository still does not contain the Godot project. Exact Soul-Chip lighting values and Tween timings are unspecified.
+
+**Rejected.** Leaving the production engine open. Scaffolding Unity, React, or Rust as the Steam client. Replacing the Canvas prototype as the fast rule-iteration tool. Full-body frame animation as the v1 pipeline.
+
+---
+
+## 2026-12-24 — Classy-dark masquerade visual direction and 4-stage Dealer
+
+**Decision.** Pivot the locked look to a classy-dark masquerade soul-gambling parlor: bold ink outlines, clean cel-shading, warm candlelit Victorian / baroque room, dark velvet curtains, deep emerald felt with gold filigree, glowing cyan Soul Chip stacks, black-gloved hands. Side seats wear masquerade half-masks so mouth and jaw tells stay readable. **Coward** (left): nervous man in a dark suit, white cracked / branch-etched half-mask, sweating and grimacing. **Maniac** (right): intense woman in a gentle emerald-green long evening dress with gold chains and an ornate filigree half-mask, grinning wildly. **Dealer (*Nhà Cái*)**: masked succubus / demon woman in a crimson-and-black velvet vest, white ruffled blouse, gold-filigree masquerade mask, curved horns, and black gloves, who despises other players' souls and obsesses exclusively over the player's soul. Four discrete Dealer sprite states tied to soul balance: **Masked Neutral**, **Cold Disgust** (draining side seats), **Obsessed Monstrous Yandere** (draining the player), and **Unmasked Human** (when the player is winning). Full brief: [art and animation](art-and-animation.md).
+
+**Trade-off.** A specific parlor and a four-state Dealer sell the soul-duel fantasy harder than a generic pit-boss table. Half-masks keep algorithmic tells readable. The cost is a narrower cast fantasy than the earlier broad non-waifu brief, more Dealer art than a single pit-boss sheet, and a public picture of who is losing Soul. Exact gram breakpoints among Masked Neutral, Obsessed Monstrous Yandere, and Unmasked Human are still open. Cold Disgust also depends on the unresolved Short Duel edge of whether side-seat wins drain the 63g Dealer. See [open questions](open-questions-and-balance-caveats.md).
+
+**Rejected.** Keeping the pit-boss / skeleton / non-waifu / human-cast brief. Full-face masks that hide mouth and jaw tells. A single Dealer expression set with no soul-balance states.

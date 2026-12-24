@@ -27,7 +27,7 @@ Keep it in sync:
 1. When the live canvas changes, replace `canvas/source.canvas.tsx` with the new module source.
 2. The file should start at the first `import` line. Do not keep a `Canvas "…" (url):` header.
 3. If the change alters rules, tricks, payouts, AI, or algorithms, update the wiki in the same change and add a [decisions log](../wiki/decisions-log.md) entry.
-4. Do not treat this TypeScript canvas module as a production stack choice. It is a design sketch that happens to run in the Canvas host.
+4. Do not treat this TypeScript canvas module as the Steam client. Godot is locked as the Steam target engine. This Canvas module remains the fast gameplay and rule-iteration sketch.
 
 ## What the prototype currently implements
 

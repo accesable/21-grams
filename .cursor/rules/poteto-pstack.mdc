@@ -24,7 +24,7 @@ Use `poteto/pstack` for rigorous work in this repository. The plugin skills own 
 
 ## Project fit
 
-- Gameplay questions are investigation or prototype work, not an excuse to pick an engine.
+- Gameplay questions are investigation or prototype work. Godot is already locked as the Steam target; do not reopen that choice to settle a rules question.
 - A contested *Tố*, Plant 0, or House counter-trick change should be interrogated against dominant strategies and edge cases before it is written into `wiki/rules-and-tricks.md`.
 - Simulation claims need a method. `/swarm` can split samples or seats; the wiki still records verified vs hypothesis.
 - Keep `wiki/` in sync after any accepted rules or algorithm change.

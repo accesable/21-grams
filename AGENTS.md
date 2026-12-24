@@ -16,7 +16,7 @@ Do not publish a web app from this repository. The Canvas prototype is a design 
 4. [`wiki/algorithms-and-game-theory.md`](wiki/algorithms-and-game-theory.md) — AI, *Tố*, Plant 0, and House-only *Ép Rút*.
 5. [`wiki/open-questions-and-balance-caveats.md`](wiki/open-questions-and-balance-caveats.md) — unresolved fold, Plant 0, remaining Force Draw caveats, Short Duel edges, and Dealer soul-balance sprite breakpoints.
 6. [`prototype/README.md`](prototype/README.md) — live canvas, blueprint checkpoint, and source-sync notes.
-7. [`game/project.godot`](game/project.godot) — Godot 4.8 Demon Dealer animation demo.
+7. [`game/project.godot`](game/project.godot) — Godot 4.8 table sandbox. The Demon Dealer animation demo remains in [`game/scenes/DemonDealerDemo.tscn`](game/scenes/DemonDealerDemo.tscn).
 
 ## Four-agent lanes
 
@@ -71,7 +71,7 @@ Keep these labels apart.
 
 Do not write a hypothesis as a finding. Do not invent win rates, fold rates, or EV numbers. If a simulation has not been run, say that.
 
-Current status: wiki v1 records the 24 Dec 2026 lock-in (2nd Door cut, House-only *Ép Rút*, Short Duel Mode, 5th-card 0 Dealer fear, Godot Steam target, classy-dark masquerade art). The archived Canvas prototype still implements the previous loop. [`game/`](game/project.godot) holds a Godot 4.8 Demon Dealer animation demo. This repository does **not** yet contain a recorded Monte Carlo balance study or the playable Godot table.
+Current status: wiki v1 records the 24 Dec 2026 lock-in (2nd Door cut, House-only *Ép Rút*, Short Duel Mode, 5th-card 0 Dealer fear, Godot Steam target, classy-dark masquerade art). The archived Canvas prototype still implements the previous loop. [`game/`](game/project.godot) holds a Godot 4.8 table sandbox and the Demon Dealer animation demo. This repository does **not** yet contain a recorded Monte Carlo balance study or a Godot rules engine.
 
 ## pstack
 

@@ -267,3 +267,13 @@ Blueprint checkpoint: `acf5bda6645942c6a4`.
 **Trade-off.** A real Godot project lets the locked `CharacterPuppet` pipeline run against the v1 busts without waiting for the full table. The cost is a third artifact to keep honest: wiki rules, Canvas loop, and Godot presentation can drift. The demo does not implement deals, tricks, hidden *quắc*, or Short Duel Soul. Exact Dealer soul-balance breakpoints stay open.
 
 **Rejected.** Leaving the sprite kit at the repository root after the Godot project landed. Scaffolding a .NET / C# Godot project. Replacing the Canvas prototype as the rule-iteration tool. Treating the animation demo as the Steam client.
+
+---
+
+## 2026-12-24 — Godot table sandbox and 2.5D card motion
+
+**Decision.** Make [`TableScene.tscn`](../game/scenes/TableScene.tscn) the Godot main scene. Keep [`DemonDealerDemo.tscn`](../game/scenes/DemonDealerDemo.tscn) intact. The table uses three reusable `CharacterPuppet` seats, a Victorian parlor, emerald felt, cyan Soul Chip stacks, and a reusable 2.5D card kit (`Card.tscn`, `CardHand.gd`, `TableController.gd`). Missing environment, side-seat, and card PNGs fall back to procedural cel-shaded art so later drop-in files need no code rewrite. Sandbox hotkeys cover Deal, Hit, *Xét*, Peek, Plant 0, *Ép Rút*, Swap, *Tố!*, Dealer stages, and Reset.
+
+**Trade-off.** A dressed table lets card, chip, and camera juice be judged at 1280×720 before the rules engine lands in Godot. The cost is a fourth artifact: wiki rules, Canvas loop, Dealer demo, and table sandbox can drift. The sandbox does not settle Soul, run Coward/Maniac AI, or switch Dealer stages from gram breakpoints, which stay open on [open questions](open-questions-and-balance-caveats.md). Procedural side-seat busts are placeholders, not locked faces.
+
+**Rejected.** Replacing the Canvas prototype as the rule-iteration tool. Deleting the Demon Dealer demo. Waiting for final parlor, Coward, Maniac, and card PNGs before a table scene exists. Treating the sandbox as a balance certificate.

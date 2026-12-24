@@ -6,7 +6,7 @@ Vietnamese blackjack with a legal cheating layer. The chips are soul. You sit at
 
 The soul-as-chips fantasy is inspired by D'Arby the Gambler: the wager is the self, not a plastic stack. The locked look is a classy-dark masquerade soul-gambling parlor: ink outlines, cel-shading, candlelit Victorian / baroque room, emerald felt, cyan Soul Chips, asymmetrical porcelain side half-masks, and a four-state Demon Dealer. Theme is locked; facial aesthetics can be polished later via drop-in PNG swaps. See [`wiki/art-and-animation.md`](wiki/art-and-animation.md).
 
-This repository is a **docs, specs, agent-workspace, prototype-archive, and Godot 4.8 demo**. **Godot** is locked as the target engine for the Steam build. The Canvas prototype remains for fast gameplay and rule iteration. The Godot 4.8 GDScript project lives under [`game/`](game/project.godot); its current scene is a Demon Dealer animation demo, not the full table. Gameplay, algorithms, and the current playable prototype come first.
+This repository is a **docs, specs, agent-workspace, prototype-archive, and Godot 4.8 sandbox**. **Godot** is locked as the target engine for the Steam build. The Canvas prototype remains for fast gameplay and rule iteration. The Godot 4.8 GDScript project lives under [`game/`](game/project.godot); its main scene is a table sandbox for parlor layout and card motion, not the Steam client. Gameplay, algorithms, and the current playable prototype come first.
 
 ## Folder map
 
@@ -14,7 +14,7 @@ This repository is a **docs, specs, agent-workspace, prototype-archive, and Godo
 | --- | --- |
 | [`wiki/`](wiki/INDEX.md) | LLM wiki: vision, user stories, v1 rules, algorithms, open questions, art direction, and the decision log. Start at [`wiki/INDEX.md`](wiki/INDEX.md). |
 | [`prototype/`](prototype/README.md) | Archived playable Canvas prototype and notes for keeping [`prototype/canvas/source.canvas.tsx`](prototype/canvas/source.canvas.tsx) in sync with the live canvas. |
-| [`game/`](game/project.godot) | Godot 4.8 GDScript (non-.NET) project. Main scene: Demon Dealer animation demo. Open `game/project.godot` in Godot 4.8. |
+| [`game/`](game/project.godot) | Godot 4.8 GDScript (non-.NET) project. Main scene: table sandbox. Open `game/project.godot` in Godot 4.8. |
 | [`game/assets/characters/demon-dealer/`](game/assets/characters/demon-dealer/) | Godot Demon Dealer sprite kit: four brooch-aligned 512×512 RGBA stage busts, checkerboard alignment preview, `puppet-spec.json`, and `slice_sprites.py`. |
 | [`.cursor/`](.cursor/rules/gameplay-first.mdc) | Always-on and wiki-scoped agent rules: gameplay-first work, `poteto/pstack` conventions, and wiki writing rules. |
 
@@ -72,12 +72,12 @@ Owns the locked visual brief on [`wiki/art-and-animation.md`](wiki/art-and-anima
 4. Read [`wiki/open-questions-and-balance-caveats.md`](wiki/open-questions-and-balance-caveats.md) for unresolved fold, Plant 0, remaining Force Draw caveats, Short Duel edges, and Dealer soul-balance sprite breakpoints.
 5. Read [`wiki/art-and-animation.md`](wiki/art-and-animation.md) for the locked Steam visual direction, Godot puppet pipeline, and juice beats.
 6. Play or inspect the prototype from [`prototype/README.md`](prototype/README.md).
-7. Open [`game/project.godot`](game/project.godot) in Godot 4.8 to run the Demon Dealer animation demo. Keys `1`–`4` switch Dealer stages; `Space` / `Enter` play *Tố! Slam*.
+7. Open [`game/project.godot`](game/project.godot) in Godot 4.8 to run the table sandbox. `D` deals; `H` hits; `X` peels the *Xét*; `P` peeks; `0` plants a 0; `F` forces a draw; `S` swaps; `Space` / `Enter` slam *Tố!*; `1`–`4` switch Dealer stages; `R` resets. The isolated Dealer demo remains [`game/scenes/DemonDealerDemo.tscn`](game/scenes/DemonDealerDemo.tscn).
 8. When a rule, algorithm, engine, or art-direction note changes, update the wiki in the same change and add a dated decision.
 
 ## What this repo is not
 
-- A finished Steam client. Godot is locked as the Steam target engine. [`game/`](game/project.godot) is a Godot 4.8 Demon Dealer animation demo, not the playable table.
+- A finished Steam client. Godot is locked as the Steam target engine. [`game/`](game/project.godot) is a Godot 4.8 table sandbox plus the Demon Dealer animation demo, not the playable Steam client.
 - A published web app. The Canvas prototype is a design artifact, archived here for agents and humans, and remains the fast rule-iteration sketch.
 - A finished art-asset pack. The Demon Dealer v1 bust kit is in [`game/assets/characters/demon-dealer/`](game/assets/characters/demon-dealer/). Wing slices, side-seat sheets, and optional v1.5 hand overlays are not in this repository yet.
 - A balance certificate. Several watch-items are still open, including Dealer soul-balance sprite breakpoints; see [open questions and balance caveats](wiki/open-questions-and-balance-caveats.md).

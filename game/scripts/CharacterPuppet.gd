@@ -57,6 +57,10 @@ const S4_POP_AT := 0.50
 const S1_CROSSFADE := 0.40
 const FLASH_WHITE_CYAN := Color(0.917647, 0.984314, 1.0, 1.0)  # #EAFBFF
 
+## demon-dealer keeps the 4-stage PNG kit. coward / maniac load drop-in busts or procedural art.
+@export var character_id: String = "demon-dealer"
+@export var idle_style: String = "dealer"
+
 @onready var wing_sprite: Sprite2D = $WingSprite
 @onready var body_sprite: Sprite2D = $BodySprite
 @onready var crossfade_sprite: Sprite2D = $BodySprite/CrossfadeSprite
@@ -69,6 +73,7 @@ const FLASH_WHITE_CYAN := Color(0.917647, 0.984314, 1.0, 1.0)  # #EAFBFF
 
 var current_stage: int = 0
 var idle_paused: bool = false
+var is_side_seat: bool = false
 
 var _rest_position := Vector2.ZERO
 var _base_scale := Vector2.ONE
@@ -87,16 +92,47 @@ var _textures: Array[Texture2D] = []
 func _ready() -> void:
 	_rest_position = position
 	_base_scale = scale
-	for s in STAGES:
-		_textures.append(load(ASSET_DIR + String(s["file"])) as Texture2D)
+	is_side_seat = character_id != "demon-dealer"
 	for spr in [wing_sprite, body_sprite, crossfade_sprite, face_sprite, hand_sprite]:
 		spr.centered = false
 		spr.offset = BROOCH_OFFSET
 	crossfade_sprite.modulate.a = 0.0
-	body_sprite.texture = _textures[current_stage]
+	if is_side_seat:
+		_load_side_seat_art()
+	else:
+		for s in STAGES:
+			_textures.append(load(ASSET_DIR + String(s["file"])) as Texture2D)
+		body_sprite.texture = _textures[current_stage]
 	_build_animation_library()
 	# idle_breathe is composed in _process (see note above), so it is not played here.
 	_apply_transform()
+
+
+func _load_side_seat_art() -> void:
+	var dir := "res://assets/characters/%s/" % character_id
+	var path := TableArt.first_existing([
+		dir + "bust.png",
+		dir + "idle.png",
+		dir + "stage1.png",
+		dir + "body.png",
+	])
+	if path == "":
+		var opened := DirAccess.open(dir)
+		if opened:
+			opened.list_dir_begin()
+			var fname := opened.get_next()
+			while fname != "":
+				if fname.ends_with(".png") and not fname.contains("preview"):
+					path = dir + fname
+					break
+				fname = opened.get_next()
+	if path != "":
+		body_sprite.texture = load(path) as Texture2D
+	else:
+		body_sprite.texture = TableArt.make_side_bust(character_id)
+	wing_sprite.visible = false
+	face_sprite.visible = false
+	hand_sprite.visible = false
 
 
 func _process(delta: float) -> void:
@@ -104,8 +140,16 @@ func _process(delta: float) -> void:
 		_idle_time = fmod(_idle_time + delta, IDLE_DURATION)
 	# sine_in_out ease from 0 -> 1 -> 0 across the 2.4 s loop
 	var w := 0.5 - 0.5 * cos(TAU * _idle_time / IDLE_DURATION)
-	_idle_scale = Vector2.ONE.lerp(IDLE_SCALE_PEAK, w)
-	_idle_offset = Vector2(0.0, IDLE_Y_PEAK * w)
+	if idle_style == "coward":
+		var fidget := sin(_idle_time * 9.0) * 1.6 + sin(_idle_time * 17.0) * 0.7
+		_idle_scale = Vector2.ONE.lerp(Vector2(1.01, 0.99), w)
+		_idle_offset = Vector2(fidget, IDLE_Y_PEAK * w * 0.6)
+	elif idle_style == "maniac":
+		_idle_scale = Vector2.ONE.lerp(Vector2(1.02, 1.03), w)
+		_idle_offset = Vector2(0.0, 3.0 * w)  # eager lean-in toward the felt
+	else:
+		_idle_scale = Vector2.ONE.lerp(IDLE_SCALE_PEAK, w)
+		_idle_offset = Vector2(0.0, IDLE_Y_PEAK * w)
 	_apply_transform()
 
 
@@ -132,6 +176,9 @@ func get_stage_mood(index: int = current_stage) -> String:
 
 ## Switch to stage (0..3). Uses the spec's stage_transition variant for that stage.
 func set_stage(index: int, animate: bool = true) -> void:
+	if is_side_seat:
+		face_pop()
+		return
 	index = clampi(index, 0, STAGES.size() - 1)
 	if index == current_stage and animate:
 		# Re-pressing the current stage still gives a small face_pop as feedback.

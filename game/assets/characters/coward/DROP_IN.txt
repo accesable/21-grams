@@ -1,0 +1,5 @@
+Drop-in PNG slots. Missing files fall back to a procedural Coward bust.
+
+bust.png
+idle.png
+stage1.png

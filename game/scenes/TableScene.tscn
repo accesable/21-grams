@@ -1,0 +1,190 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/TableController.gd" id="1_table"]
+[ext_resource type="PackedScene" path="res://scenes/CharacterPuppet.tscn" id="2_puppet"]
+[ext_resource type="Script" path="res://scripts/CardHand.gd" id="3_hand"]
+[ext_resource type="PackedScene" path="res://scenes/SoulChipStack.tscn" id="4_chips"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud"]
+bg_color = Color(0.06, 0.05, 0.07, 0.78)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.45, 0.92, 1, 0.22)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+
+[node name="TableScene" type="Node2D"]
+script = ExtResource("1_table")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Backdrop" type="Sprite2D" parent="World"]
+centered = false
+z_index = -40
+
+[node name="CurtainLeft" type="Sprite2D" parent="World"]
+centered = false
+z_index = -30
+
+[node name="CurtainRight" type="Sprite2D" parent="World"]
+centered = false
+position = Vector2(1070, 0)
+z_index = -30
+
+[node name="CandleLeft" type="Sprite2D" parent="World"]
+position = Vector2(118, 292)
+z_index = -20
+
+[node name="CandleRight" type="Sprite2D" parent="World"]
+position = Vector2(1162, 292)
+z_index = -20
+
+[node name="LightingLayer" type="Node2D" parent="World"]
+z_index = 25
+
+[node name="CandleGlowLeft" type="Sprite2D" parent="World/LightingLayer"]
+position = Vector2(118, 250)
+
+[node name="CandleGlowRight" type="Sprite2D" parent="World/LightingLayer"]
+position = Vector2(1162, 250)
+
+[node name="PlantPulse" type="Sprite2D" parent="World/LightingLayer"]
+visible = false
+position = Vector2(978, 418)
+
+[node name="Seats" type="Node2D" parent="World"]
+z_index = -10
+
+[node name="CowardSeat" parent="World/Seats" instance=ExtResource("2_puppet")]
+position = Vector2(214, 292)
+scale = Vector2(0.36, 0.36)
+character_id = "coward"
+idle_style = "coward"
+
+[node name="DealerSeat" parent="World/Seats" instance=ExtResource("2_puppet")]
+position = Vector2(640, 248)
+scale = Vector2(0.40, 0.40)
+
+[node name="ManiacSeat" parent="World/Seats" instance=ExtResource("2_puppet")]
+position = Vector2(1066, 292)
+scale = Vector2(0.36, 0.36)
+character_id = "maniac"
+idle_style = "maniac"
+
+[node name="TableSprite" type="Sprite2D" parent="World"]
+position = Vector2(640, 500)
+z_index = 0
+
+[node name="ShoeSprite" type="Sprite2D" parent="World"]
+position = Vector2(978, 418)
+z_index = 4
+
+[node name="Hands" type="Node2D" parent="World"]
+z_index = 8
+
+[node name="CowardHand" type="Node2D" parent="World/Hands"]
+position = Vector2(250, 392)
+script = ExtResource("3_hand")
+fan_width = 120.0
+
+[node name="PlayerHand" type="Node2D" parent="World/Hands"]
+position = Vector2(640, 628)
+script = ExtResource("3_hand")
+hover_enabled = true
+face_up_default = true
+fan_width = 280.0
+
+[node name="ManiacHand" type="Node2D" parent="World/Hands"]
+position = Vector2(1030, 392)
+script = ExtResource("3_hand")
+fan_width = 120.0
+
+[node name="DealerHand" type="Node2D" parent="World/Hands"]
+position = Vector2(640, 368)
+script = ExtResource("3_hand")
+fan_width = 140.0
+
+[node name="FlightLayer" type="Node2D" parent="World"]
+z_index = 40
+
+[node name="Chips" type="Node2D" parent="World"]
+z_index = 6
+
+[node name="CowardChips" parent="World/Chips" instance=ExtResource("4_chips")]
+position = Vector2(168, 430)
+grams = 21
+chip_count = 5
+
+[node name="PlayerChips" parent="World/Chips" instance=ExtResource("4_chips")]
+position = Vector2(430, 600)
+grams = 21
+chip_count = 5
+
+[node name="ManiacChips" parent="World/Chips" instance=ExtResource("4_chips")]
+position = Vector2(1112, 430)
+grams = 21
+chip_count = 5
+
+[node name="DealerChips" parent="World/Chips" instance=ExtResource("4_chips")]
+position = Vector2(760, 300)
+grams = 63
+chip_count = 7
+
+[node name="Vignette" type="Sprite2D" parent="World"]
+centered = false
+z_index = 50
+
+[node name="ComicFlash" type="Label" parent="World"]
+visible = false
+z_index = 60
+offset_left = 340.0
+offset_top = 250.0
+offset_right = 940.0
+offset_bottom = 360.0
+theme_override_colors/font_color = Color(0.92, 0.98, 1, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.07, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 72
+text = "TỐ!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="PanelContainer" parent="HUD"]
+offset_left = 16.0
+offset_top = 14.0
+offset_right = 430.0
+offset_bottom = 168.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud")
+
+[node name="Col" type="VBoxContainer" parent="HUD/Panel"]
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="HUD/Panel/Col"]
+theme_override_colors/font_color = Color(0.86, 0.8, 0.7, 1)
+theme_override_font_sizes/font_size = 16
+text = "21 Grams · Table sandbox"
+
+[node name="BeatLabel" type="Label" parent="HUD/Panel/Col"]
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(0.45, 0.92, 1, 1)
+theme_override_font_sizes/font_size = 15
+text = "Beat · idle"
+
+[node name="Hotkeys" type="Label" parent="HUD/Panel/Col"]
+theme_override_colors/font_color = Color(0.72, 0.74, 0.78, 1)
+theme_override_font_sizes/font_size = 12
+text = "D Deal  H Hit  X Xét  P Peek  0 Plant 0
+F Ép Rút  S Swap  Space Tố!  1–4 Dealer  R Reset"

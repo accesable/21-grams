@@ -115,6 +115,6 @@ Until those thresholds exist, treat any specific gram number as a **hypothesis**
 - Whether 80% House hits on 16 after a called raise farms House busts from made player hands.
 - Short Duel run-win rate from 21g vs 63g, with and without Soul Burn.
 - The archived Canvas prototype still implements 2nd Door, *Khóa Cửa*, candles, 50 → 150, and the old `dealerAnswersRaise` curve. Wiki v1 and the sketch currently disagree. See [prototype notes](../prototype/README.md).
-- Godot is locked as the Steam target engine. [`game/`](../game/project.godot) holds a Godot 4.8 Demon Dealer animation demo. Canvas remains the rule-iteration sketch. The demo does not implement the table, tricks, or Short Duel loop.
+- Godot is locked as the Steam target engine. [`game/`](../game/project.godot) holds a Godot 4.8 table sandbox and the Demon Dealer animation demo. Canvas remains the rule-iteration sketch. The sandbox dresses the parlor and card-motion beats; it does not settle Short Duel Soul or run seat AI.
 
 Balance watch-items stay hypotheses until a named sim is written down on [algorithms](algorithms-and-game-theory.md). Dealer soul-balance breakpoints stay open until a later art lock names the gram thresholds.

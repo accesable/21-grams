@@ -1,0 +1,6 @@
+Drop-in PNG slots. Missing files fall back to procedural masquerade cardstock.
+
+card_back.png
+card_front.png
+plant_zero_overlay.png
+Optional per-card faces: card_AS.png, card_10H.png, card_KD.png, ...

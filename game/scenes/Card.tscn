@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/Card.gd" id="1_card"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_card"]
+size = Vector2(92, 128)
+
+[node name="Card" type="Node2D"]
+script = ExtResource("1_card")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(6, 10)
+scale = Vector2(1.05, 0.55)
+modulate = Color(1, 1, 1, 0.55)
+
+[node name="Lift" type="Node2D" parent="."]
+
+[node name="Flip" type="Node2D" parent="Lift"]
+
+[node name="Rim" type="Sprite2D" parent="Lift/Flip"]
+visible = false
+z_index = -1
+modulate = Color(0.45, 0.92, 1, 0.9)
+
+[node name="Back" type="Sprite2D" parent="Lift/Flip"]
+
+[node name="Front" type="Sprite2D" parent="Lift/Flip"]
+visible = false
+
+[node name="Rank" type="Label" parent="Lift/Flip/Front"]
+offset_left = -40.0
+offset_top = -58.0
+offset_right = -8.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.1, 0.09, 0.1, 1)
+theme_override_font_sizes/font_size = 22
+text = "A"
+horizontal_alignment = 1
+
+[node name="Suit" type="Sprite2D" parent="Lift/Flip/Front"]
+position = Vector2(0, 10)
+
+[node name="PlantOverlay" type="Sprite2D" parent="Lift/Flip"]
+visible = false
+
+[node name="Area2D" type="Area2D" parent="."]
+input_pickable = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_card")

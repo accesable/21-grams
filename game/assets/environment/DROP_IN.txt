@@ -1,0 +1,10 @@
+Drop-in PNG slots for the table sandbox. Missing files fall back to procedural cel-shaded art.
+
+parlor_backdrop.png
+curtain_left.png
+curtain_right.png
+table.png
+shoe.png
+candelabra.png
+soul_chip.png
+vignette.png

@@ -6,11 +6,11 @@ Master map of the **21 Grams** (*Xì Dách — Legal Cheating*) LLM wiki. One to
 
 | Page | Topic |
 | --- | --- |
-| [Vision and pillars](vision-and-pillar.md) | Pitch and the four-part blueprint: authentic *Xì Dách*, legal cheating, Soul Candles and soul-chip debt, one-room loop. |
-| [User stories](user-stories.md) | Player-facing stories for the deal loop, hidden *quắc*, optional 2nd *cửa*, five Player Tricks, four House Counter-Tricks, and the centered table. |
-| [Rules and tricks](rules-and-tricks.md) | Complete v1 ruleset: scoring, escalation, Player Tricks, House Counter-Tricks. |
-| [Algorithms and game theory](algorithms-and-game-theory.md) | Seat AI, *Tố* fold rates, post-raise House draw pressure, Plant 0 bluffing, Force Draw evaluation. |
-| [Open questions and balance caveats](open-questions-and-balance-caveats.md) | Unresolved *Tố* fold asymmetry, Plant 0 *Ngũ Linh* gaps, Force Draw caveats, and other watch-items. |
+| [Vision and pillars](vision-and-pillar.md) | Pitch and the four-part blueprint: authentic *Xì Dách*, legal cheating, Short Duel Soul stakes, one-room loop. |
+| [User stories](user-stories.md) | Player-facing stories for Short Duel Mode, hidden *quắc*, four Player Tricks, four House Counter-Tricks, and the centered table. |
+| [Rules and tricks](rules-and-tricks.md) | Complete v1 ruleset: scoring, Short Duel antes, four Player Tricks, four House Counter-Tricks including *Ép Rút*. |
+| [Algorithms and game theory](algorithms-and-game-theory.md) | Seat AI, *Tố* fold rates, post-raise House draw pressure, Plant 0 bluffing, House-only *Ép Rút*. |
+| [Open questions and balance caveats](open-questions-and-balance-caveats.md) | Unresolved *Tố* fold asymmetry, Plant 0 *Ngũ Linh* gaps, remaining Force Draw caveats, Short Duel edges, and canvas lag. |
 | [Art and animation](art-and-animation.md) | Initial visual pillars, low-scope puppet pipeline, character expressions, and gameplay juice. Owned with **21 Grams Art & Animation**. |
 | [Decisions log](decisions-log.md) | Dated design decisions from 23–24 Dec 2026, with trade-offs. |
 

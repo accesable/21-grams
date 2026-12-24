@@ -11,7 +11,7 @@ Master map of the **21 Grams** (*Xì Dách — Legal Cheating*) LLM wiki. One to
 | [Rules and tricks](rules-and-tricks.md) | Complete v1 ruleset: scoring, Short Duel antes, four Player Tricks, four House Counter-Tricks including *Ép Rút*. |
 | [Algorithms and game theory](algorithms-and-game-theory.md) | Seat AI, *Tố* fold rates, post-raise House draw pressure, Plant 0 bluffing, House-only *Ép Rút*. |
 | [Open questions and balance caveats](open-questions-and-balance-caveats.md) | Unresolved *Tố* fold asymmetry, Plant 0 *Ngũ Linh* gaps, remaining Force Draw caveats, Short Duel edges, Dealer soul-balance art breakpoints, and canvas lag. |
-| [Art and animation](art-and-animation.md) | Locked Steam visual direction: Godot sliced-PNG `CharacterPuppet` pipeline, classy-dark masquerade parlor, modular gloved hands, and 4-stage Dealer. Owned with **21 Grams Art & Animation**. |
+| [Art and animation](art-and-animation.md) | Locked Steam visual direction: Godot sliced-PNG `CharacterPuppet` pipeline, classy-dark masquerade parlor, asymmetrical side half-masks, Demon Dealer wings and 4-stage states. Gloved hand overlays are optional v1.5. Owned with **21 Grams Art & Animation**. |
 | [Decisions log](decisions-log.md) | Dated design decisions from 23–24 Dec 2026, with trade-offs. |
 
 ## Related artifacts outside `wiki/`

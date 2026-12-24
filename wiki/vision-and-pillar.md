@@ -12,7 +12,7 @@ The soul-as-chips theme is inspired by D'Arby the Gambler: the wager is personal
 
 Two other seats fill the room: a Coward and a Maniac. They are algorithms with readable tells, so the table feels occupied before any online multiplayer exists. Single-player v1 keeps a fixed *Nhà Cái*. Rotating the House seat is saved for later multiplayer.
 
-The intended look is a classy-dark masquerade soul-gambling parlor: bold ink outlines, clean cel-shading, warm candlelit Victorian / baroque room, deep emerald felt, glowing cyan Soul Chips, and black-gloved hands. Side seats wear half-masks so tells stay readable. The *Nhà Cái* is a masked succubus / demon Dealer with four soul-balance sprite states. Full brief: [art and animation](art-and-animation.md).
+The intended look is a classy-dark masquerade soul-gambling parlor: bold ink outlines, clean cel-shading, warm candlelit Victorian / baroque room, deep emerald felt, glowing cyan Soul Chips, and black-gloved hands. Side seats and the Demon Dealer wear asymmetrical porcelain side half-masks so one eye and the full mouth stay readable. The *Nhà Cái* is the Demon Dealer, with four soul-balance sprite states and stage wings. Theme is locked; facial aesthetics can be polished later via drop-in PNG swaps. Full brief: [art and animation](art-and-animation.md).
 
 ## Four-part blueprint
 

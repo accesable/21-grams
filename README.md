@@ -4,7 +4,7 @@
 
 Vietnamese blackjack with a legal cheating layer. The chips are soul. You sit at a four-seat table, hide a busted hand until the *Xét*, and spend a small budget of tricks to peek, swap, plant, or raise. The House answers with face-up counter-tricks, including *Ép Rút*. The run is Short Duel Mode: 21g of Soul against a fixed *Nhà Cái* holding 63g.
 
-The soul-as-chips fantasy is inspired by D'Arby the Gambler: the wager is the self, not a plastic stack. The locked look is a classy-dark masquerade soul-gambling parlor: ink outlines, cel-shading, candlelit Victorian / baroque room, emerald felt, cyan Soul Chips, and a four-state masked Dealer. See [`wiki/art-and-animation.md`](wiki/art-and-animation.md).
+The soul-as-chips fantasy is inspired by D'Arby the Gambler: the wager is the self, not a plastic stack. The locked look is a classy-dark masquerade soul-gambling parlor: ink outlines, cel-shading, candlelit Victorian / baroque room, emerald felt, cyan Soul Chips, asymmetrical porcelain side half-masks, and a four-state Demon Dealer. Theme is locked; facial aesthetics can be polished later via drop-in PNG swaps. See [`wiki/art-and-animation.md`](wiki/art-and-animation.md).
 
 This repository is a **docs, specs, agent-workspace, and prototype-archive**. **Godot** is locked as the target engine for the Steam build. The Canvas prototype remains for fast gameplay and rule iteration. This repository does not yet contain the Godot project. Gameplay, algorithms, and the current playable prototype come first.
 
@@ -57,7 +57,7 @@ Owns [`wiki/`](wiki/INDEX.md).
 
 Owns the locked visual brief on [`wiki/art-and-animation.md`](wiki/art-and-animation.md).
 
-- Keeps the locked masquerade brief, Godot `CharacterPuppet` pipeline, and 4-stage Dealer readable on [`wiki/art-and-animation.md`](wiki/art-and-animation.md).
+- Keeps the locked masquerade brief, Godot `CharacterPuppet` pipeline, asymmetrical masks, Demon Dealer wings, and 4-stage Dealer readable on [`wiki/art-and-animation.md`](wiki/art-and-animation.md).
 - Ties juice to rules beats: deal, Peek, Plant 0, *Tố*, *Ép Rút*, *Xét*, Soul Claimed, Soul Burn.
 - Does not rewrite scoring, tricks, or payouts to fit a picture.
 - Hands rule-facing juice questions back to **Game ideas** before a watch-item is treated as settled.

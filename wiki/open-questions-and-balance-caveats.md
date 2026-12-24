@@ -4,7 +4,7 @@ Unresolved trade-offs for **21 Grams** (*Xì Dách — Legal Cheating*). Settled
 
 This page keeps watch-items visible. It does **not** change the v1 kit. Claims are labeled **verified** (prototype source read on 24 Dec 2026) or **hypothesis**. No Monte Carlo study is recorded in this repository.
 
-Locked-in on 24 Dec 2026: 2nd Door and *Khóa Cửa* are cut; House-only *Ép Rút* is in v1; Short Duel Mode replaces the candle ladder; Dealer AI is specified to fear a visible 5th-card 0; Godot is the Steam target engine; the classy-dark masquerade look and 4-stage Dealer are locked. Remaining gaps stay here.
+Locked-in on 24 Dec 2026: 2nd Door and *Khóa Cửa* are cut; House-only *Ép Rút* is in v1; Short Duel Mode replaces the candle ladder; Dealer AI is specified to fear a visible 5th-card 0; Godot is the Steam target engine; the classy-dark masquerade look, Demon Dealer, and 4-stage Dealer are locked. Remaining gaps stay here.
 
 ## Raise (*Tố*) — fold, 50% vs 100%, and the missed asymmetry
 
@@ -100,11 +100,11 @@ Locked-in numbers are on [rules and tricks](rules-and-tricks.md). These edges we
 
 ## Dealer sprite states — soul-balance breakpoints still open
 
-Locked-in art on 24 Dec 2026: the *Nhà Cái* has four discrete sprite states tied to soul balance. Full pictures live on [art and animation](art-and-animation.md). The lock names the states. It does **not** name the gram thresholds.
+Locked-in art on 24 Dec 2026: the *Nhà Cái* is the Demon Dealer, with four discrete sprite states tied to soul balance. Full pictures live on [art and animation](art-and-animation.md). The lock names the states. It does **not** name the gram thresholds. Theme is locked; facial aesthetics can be polished later via drop-in PNG swaps.
 
 Open breakpoints, none chosen:
 
-- Exact soul-balance cutovers among **Masked Neutral**, **Obsessed Monstrous Yandere** (draining the player), and **Unmasked Human** (when the player is winning).
+- Exact soul-balance cutovers among **Masked Neutral**, **Obsessed Monstrous Yandere** (as the player loses souls), and **Unmasked Human** (as the player wins).
 - Whether **Cold Disgust** (draining Coward / Maniac) can fire at all until the Short Duel edge is closed: do side-seat Soul wins drain the 63g Dealer, or do only the human's hands move Dealer Soul?
 - Whether a Dealer state may change mid-hand, or only between hands, so the picture cannot leak a hidden *quắc* or an unread raise.
 

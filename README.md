@@ -16,6 +16,7 @@ This repository is a **docs, specs, agent-workspace, prototype-archive, and Godo
 | [`prototype/`](prototype/README.md) | Archived playable Canvas prototype and notes for keeping [`prototype/canvas/source.canvas.tsx`](prototype/canvas/source.canvas.tsx) in sync with the live canvas. |
 | [`game/`](game/project.godot) | Godot 4.8 GDScript (non-.NET) project. Main scene: Demon Dealer animation demo. Open `game/project.godot` in Godot 4.8. |
 | [`game/assets/characters/demon-dealer/`](game/assets/characters/demon-dealer/) | Godot Demon Dealer sprite kit: four brooch-aligned 512×512 RGBA stage busts, checkerboard alignment preview, `puppet-spec.json`, and `slice_sprites.py`. |
+| [`game/assets/`](game/assets/) | Drop-in Godot table art kits: Coward and Maniac side-seat busts, parlor/table layers, card kit, and [`preview_all_kits.png`](game/assets/preview_all_kits.png). |
 | [`.cursor/`](.cursor/rules/gameplay-first.mdc) | Always-on and wiki-scoped agent rules: gameplay-first work, `poteto/pstack` conventions, and wiki writing rules. |
 
 Shared agent instructions live in [`AGENTS.md`](AGENTS.md). [`GROK.md`](GROK.md) and [`CLAUDE.md`](CLAUDE.md) point there.
@@ -79,5 +80,5 @@ Owns the locked visual brief on [`wiki/art-and-animation.md`](wiki/art-and-anima
 
 - A finished Steam client. Godot is locked as the Steam target engine. [`game/`](game/project.godot) is a Godot 4.8 Demon Dealer animation demo, not the playable table.
 - A published web app. The Canvas prototype is a design artifact, archived here for agents and humans, and remains the fast rule-iteration sketch.
-- A finished art-asset pack. The Demon Dealer v1 bust kit is in [`game/assets/characters/demon-dealer/`](game/assets/characters/demon-dealer/). Wing slices, side-seat sheets, and optional v1.5 hand overlays are not in this repository yet.
+- A finished art-asset pack. The Demon Dealer v1 bust kit is in [`game/assets/characters/demon-dealer/`](game/assets/characters/demon-dealer/). Coward, Maniac, parlor/table, and card drop-in kits are in [`game/assets/`](game/assets/). Wing slices and optional v1.5 hand overlays are not in this repository yet. `TableScene.tscn` is not on `main` yet.
 - A balance certificate. Several watch-items are still open, including Dealer soul-balance sprite breakpoints; see [open questions and balance caveats](wiki/open-questions-and-balance-caveats.md).

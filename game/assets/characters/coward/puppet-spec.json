@@ -1,0 +1,365 @@
+{
+  "asset_set": "coward",
+  "version": "v1",
+  "engine": "Godot 4.x",
+  "seat": "left side seat",
+  "look": "dark suit, Phantom-style vertical cracked porcelain side half-mask; nervous tells (sweat, clenched teeth)",
+  "source_sheet": {
+    "path": "/cursor/stores/user/grok-bot/agents/b52dfa6c-d382-423d-9ed0-7d66233f70a8/assets/7489105ee705b25f0d419c0c1d19dc6c00760a3a265656c81e695ab0559a1081.jpg",
+    "size": [
+      1280,
+      720
+    ],
+    "note": "Three chest-up portraits left to right: neutral, nervous_sweat, flinch."
+  },
+  "canvas": {
+    "width": 512,
+    "height": 512,
+    "format": "PNG RGBA, straight (non-premultiplied) alpha",
+    "scale": "0.82x from the source sheet (uniform downscale so head + shoulders fit the canvas; same scale for all 3)",
+    "filter_hint": "Use linear; display at <=1x of the delivered pixels for crisp ink lines."
+  },
+  "alignment": {
+    "anchor_feature": "collar notch / black tie knot centre",
+    "anchor_canvas_px": [
+      256,
+      314
+    ],
+    "anchor_source_px": {
+      "neutral": [
+        212.0,
+        426.0
+      ],
+      "nervous_sweat": [
+        639.0,
+        426.0
+      ],
+      "flinch": [
+        1067.0,
+        426.0
+      ]
+    },
+    "note": "Every expression is scaled uniformly (0.82x) about its anchor and translated so the anchor lands on [256, 314]. Expression swaps never shift the body."
+  },
+  "pivots": {
+    "HeadPivot": {
+      "canvas_px": [
+        256,
+        314
+      ],
+      "description": "Anchor feature. Put the puppet origin here so expression swaps, pops, recoils and tilts rotate around the collar."
+    },
+    "BodyOrigin": {
+      "canvas_px": [
+        256,
+        497
+      ],
+      "description": "Bottom-centre of the bust, where the bottom fade ends."
+    },
+    "sprite_offset_if_centered": [
+      -256,
+      -314
+    ],
+    "sprite_setup": "Sprite2D: centered = false, offset = (-256, -314) so the anchor sits on the node origin (HeadPivot)."
+  },
+  "stages": [
+    {
+      "id": "neutral",
+      "file": "neutral.png",
+      "label": "Neutral, composed but guarded"
+    },
+    {
+      "id": "nervous_sweat",
+      "file": "nervous_sweat.png",
+      "label": "Nervous / sweating tell (sweat drop, gritted teeth)",
+      "notes": "Comic emphasis lines are part of the texture; no separate FX needed."
+    },
+    {
+      "id": "flinch",
+      "file": "flinch.png",
+      "label": "Flinch / shock (comic shock lines baked into the texture)",
+      "notes": "Comic emphasis lines are part of the texture; no separate FX needed."
+    }
+  ],
+  "godot_scene": {
+    "root": "CharacterPuppet (Node2D)  # origin = HeadPivot / anchor",
+    "children": [
+      "BodySprite (Sprite2D)        # holds the full bust texture for the current expression (centered=false, offset=(-256,-314))",
+      "HeadPivot (Marker2D)         # at (0,0) = anchor; reserved for future separate head/face layers",
+      "  FaceSprite (Sprite2D)      # future: swappable face layers on the same canvas/anchor; unused while expressions are full busts",
+      "FXAnchor (Marker2D)          # sweat drops / soul-chip particles origin, around the head",
+      "AnimationPlayer              # clips: idle_breathe, face_pop, flinch, expression_change"
+    ],
+    "v1_note": "The 3 PNGs are complete busts (body + head + mask in one texture), so an expression swap changes BodySprite.texture. Same CharacterPuppet scene as the Demon Dealer; no WingSprite, no hand sprites in v1. Side seats can be mirrored/scaled in the table layout, not in the textures."
+  },
+  "animations": {
+    "idle_breathe": {
+      "loop": true,
+      "duration_s": 2.8,
+      "tracks": [
+        {
+          "target": "CharacterPuppet",
+          "property": "scale",
+          "keys": [
+            {
+              "t": 0,
+              "value": [
+                1,
+                1
+              ]
+            },
+            {
+              "t": 1.4,
+              "value": [
+                0.995,
+                1.012
+              ]
+            },
+            {
+              "t": 2.8,
+              "value": [
+                1,
+                1
+              ]
+            }
+          ],
+          "easing": "sine_in_out"
+        },
+        {
+          "target": "CharacterPuppet",
+          "property": "position.y",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0
+            },
+            {
+              "t": 1.4,
+              "value": -1.5
+            },
+            {
+              "t": 2.8,
+              "value": 0
+            }
+          ],
+          "easing": "sine_in_out",
+          "units": "px"
+        }
+      ],
+      "notes": "Subtle and offset from the Dealer's 2.4s loop so the three puppets don't breathe in sync. Pause during hit-stop."
+    },
+    "face_pop": {
+      "trigger": "expression texture swap (instant swap at t=0)",
+      "duration_s": 0.14,
+      "tracks": [
+        {
+          "target": "CharacterPuppet",
+          "property": "scale",
+          "keys": [
+            {
+              "t": 0,
+              "value": [
+                1,
+                1
+              ]
+            },
+            {
+              "t": 0.05,
+              "value": [
+                1.06,
+                0.92
+              ]
+            },
+            {
+              "t": 0.1,
+              "value": [
+                0.97,
+                1.05
+              ]
+            },
+            {
+              "t": 0.14,
+              "value": [
+                1,
+                1
+              ]
+            }
+          ],
+          "easing": "back_out"
+        }
+      ],
+      "notes": "Same timing as the Demon Dealer face_pop. Swap the texture on the first frame, then squash-and-stretch around the anchor."
+    },
+    "flinch": {
+      "trigger": "losing a showdown / soul drained / Dealer Tố! slam aimed at this seat",
+      "duration_s": 0.55,
+      "texture": "flinch.png",
+      "hit_stop": {
+        "start_s": 0,
+        "duration_s": 0.06,
+        "notes": "Short freeze on the impact frame (~4 frames at 60fps)."
+      },
+      "tracks": [
+        {
+          "target": "CharacterPuppet",
+          "property": "position",
+          "keys": [
+            {
+              "t": 0,
+              "value": [
+                0,
+                0
+              ]
+            },
+            {
+              "t": 0.06,
+              "value": [
+                0,
+                0
+              ]
+            },
+            {
+              "t": 0.12,
+              "value": [
+                -10,
+                -6
+              ]
+            },
+            {
+              "t": 0.2,
+              "value": [
+                4,
+                2
+              ]
+            },
+            {
+              "t": 0.32,
+              "value": [
+                -2,
+                0
+              ]
+            },
+            {
+              "t": 0.55,
+              "value": [
+                0,
+                0
+              ]
+            }
+          ],
+          "easing": "quad_out",
+          "units": "px",
+          "notes": "Recoil away from the table centre, then a damped settle."
+        },
+        {
+          "target": "CharacterPuppet",
+          "property": "rotation_deg",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0
+            },
+            {
+              "t": 0.12,
+              "value": -4
+            },
+            {
+              "t": 0.3,
+              "value": 1.5
+            },
+            {
+              "t": 0.55,
+              "value": 0
+            }
+          ],
+          "easing": "quad_out"
+        },
+        {
+          "target": "CharacterPuppet",
+          "property": "scale",
+          "keys": [
+            {
+              "t": 0,
+              "value": [
+                1,
+                1
+              ]
+            },
+            {
+              "t": 0.1,
+              "value": [
+                1.05,
+                0.93
+              ]
+            },
+            {
+              "t": 0.22,
+              "value": [
+                0.98,
+                1.03
+              ]
+            },
+            {
+              "t": 0.55,
+              "value": [
+                1,
+                1
+              ]
+            }
+          ],
+          "easing": "back_out"
+        }
+      ],
+      "beats": [
+        {
+          "t": 0,
+          "action": "swap BodySprite to flinch.png"
+        },
+        {
+          "t": 0.06,
+          "action": "hit-stop ends; recoil starts"
+        },
+        {
+          "t": 0.55,
+          "action": "settled; hold flinch until the next settled state, then expression_change back"
+        }
+      ]
+    },
+    "expression_change": {
+      "trigger": "Settled public game state (never mid-hand hidden info, so expressions don't leak tells the player shouldn't see)",
+      "variants": {
+        "to_nervous_sweat": {
+          "duration_s": 0.14,
+          "beats": [
+            {
+              "t": 0,
+              "action": "swap to nervous_sweat.png + face_pop"
+            }
+          ]
+        },
+        "to_flinch": {
+          "duration_s": 0.55,
+          "beats": [
+            {
+              "t": 0,
+              "action": "play flinch clip"
+            }
+          ]
+        },
+        "return_to_neutral": {
+          "duration_s": 0.3,
+          "beats": [
+            {
+              "t": 0,
+              "action": "crossfade to neutral.png over 0.30s, sine_in_out"
+            }
+          ]
+        }
+      }
+    },
+    "slicing": {
+      "script": "_work/slice_side_seats.py coward",
+      "method": "Edge-connected flood fill of background-like pixels (colour distance from charcoal), morphological close, connected-component pick per portrait, shoulder-overlap junctions cut along the ink outlines, outer sleeve panels restored; comic emphasis lines kept as separate nearby components; bottom fade to transparent; rim anti-aliasing from colour distance with background decontamination; premultiplied downscale."
+    }
+  }
+}

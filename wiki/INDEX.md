@@ -24,6 +24,7 @@ Master map of the **21 Grams** (*Xì Dách — Legal Cheating*) LLM wiki. One to
 | [Canvas source](../prototype/canvas/source.canvas.tsx) | Archived playable prototype source. |
 | [Godot 4.8 project](../game/project.godot) | GDScript (non-.NET) project. Main scene is the Demon Dealer animation demo: keys `1`–`4` for stages, `Space` / `Enter` for *Tố! Slam*. |
 | [Demon Dealer sprite kit](../game/assets/characters/demon-dealer/) | Godot v1 busts: four brooch-aligned 512×512 RGBA stages, alignment preview, puppet timing spec, and slicer script. |
+| [Table art kits](../game/assets/) | Drop-in Godot kits for Coward, Maniac, parlor/table layers, and cards, plus [`preview_all_kits.png`](../game/assets/preview_all_kits.png). |
 
 ## How to keep this wiki current
 

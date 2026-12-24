@@ -267,3 +267,13 @@ Blueprint checkpoint: `acf5bda6645942c6a4`.
 **Trade-off.** A real Godot project lets the locked `CharacterPuppet` pipeline run against the v1 busts without waiting for the full table. The cost is a third artifact to keep honest: wiki rules, Canvas loop, and Godot presentation can drift. The demo does not implement deals, tricks, hidden *quắc*, or Short Duel Soul. Exact Dealer soul-balance breakpoints stay open.
 
 **Rejected.** Leaving the sprite kit at the repository root after the Godot project landed. Scaffolding a .NET / C# Godot project. Replacing the Canvas prototype as the rule-iteration tool. Treating the animation demo as the Steam client.
+
+---
+
+## 2026-12-24 — Drop-in Godot table art kits
+
+**Decision.** Land four drop-in Godot art kits under [`game/assets/`](../game/assets/): Coward side-seat busts, Maniac side-seat busts, parlor/table environment layers, and the card kit, plus [`preview_all_kits.png`](../game/assets/preview_all_kits.png). Keep the Demon Dealer demo as the `main` scene. Do not invent `TableScene.tscn` in this change. Full brief: [art and animation](art-and-animation.md).
+
+**Trade-off.** The table can later swap procedural placeholders for locked masquerade PNGs without waiting on a scene rewrite. The cost is unused art until a table scene loads these exact filenames, plus collar anchors that differ from the Dealer brooch. `parlor_backdrop.png` already paints curtains, so a later table must decide whether `velvet_curtains.png` is an overlay or a replacement layer.
+
+**Rejected.** Holding the kits until `TableScene.tscn` is on `main`. Renaming files to guessed loader slots. Treating the preview composite as a playable table.

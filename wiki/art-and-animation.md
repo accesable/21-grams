@@ -10,6 +10,17 @@ This page supersedes the earlier pit-boss / human-cast / non-waifu brief. Ink ou
 
 The v1 Demon Dealer bust kit lives in [`game/assets/characters/demon-dealer/`](../game/assets/characters/demon-dealer/): four brooch-aligned 512×512 RGBA stages, a checkerboard alignment preview, [`puppet-spec.json`](../game/assets/characters/demon-dealer/puppet-spec.json), and [`slice_sprites.py`](../game/assets/characters/demon-dealer/slice_sprites.py). Those four PNGs are complete busts. Separate `WingSprite` art is still unsliced. The demo scene is [`game/scenes/DemonDealerDemo.tscn`](../game/scenes/DemonDealerDemo.tscn): keys `1`–`4` switch Dealer stages; `Space` / `Enter` play *Tố! Slam*.
 
+Drop-in table kits for a later `TableScene.tscn` live under [`game/assets/`](../game/assets/). Alignment preview: [`preview_all_kits.png`](../game/assets/preview_all_kits.png).
+
+| Kit | Path | Contents |
+| --- | --- | --- |
+| **Coward** | [`characters/coward/`](../game/assets/characters/coward/) | 512×512 RGBA `neutral`, `nervous_sweat`, `flinch`; checkerboard preview; [`puppet-spec.json`](../game/assets/characters/coward/puppet-spec.json). Collar anchor `[256, 314]`. |
+| **Maniac** | [`characters/maniac/`](../game/assets/characters/maniac/) | 512×512 RGBA `neutral`, `wild_grin`, `flinch`; checkerboard preview; [`puppet-spec.json`](../game/assets/characters/maniac/puppet-spec.json). Collar anchor `[256, 348]`. |
+| **Environment / table layers** | [`environment/`](../game/assets/environment/) | `parlor_backdrop` 1280×720, `velvet_curtains`, `table_felt`, `dealing_shoe`, `soul_candle_lit`, `soul_candle_out`. |
+| **Card kit** | [`cards/`](../game/assets/cards/) | `card_back`, `card_front_frame`, `plant_zero_overlay` at 240×336. |
+
+These kits are art only. `main` still boots the Demon Dealer demo. Side-seat collar anchors differ from the Dealer brooch `[256, 300]`, so a table scene must read each `puppet-spec.json` rather than reuse the Dealer offset.
+
 Art pipeline for the Steam build:
 
 - Sliced fixed-canvas transparent PNGs.

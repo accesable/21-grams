@@ -4,7 +4,7 @@ Unresolved trade-offs for **21 Grams** (*Xì Dách — Legal Cheating*). Settled
 
 This page keeps watch-items visible. It does **not** change the v1 kit. Claims are labeled **verified** (prototype source read on 24 Dec 2026) or **hypothesis**. No Monte Carlo study is recorded in this repository.
 
-Locked-in on 24 Dec 2026: 2nd Door and *Khóa Cửa* are cut; House-only *Ép Rút* is in v1; Short Duel Mode replaces the candle ladder; Dealer AI is specified to fear a visible 5th-card 0. Remaining gaps stay here.
+Locked-in on 24 Dec 2026: 2nd Door and *Khóa Cửa* are cut; House-only *Ép Rút* is in v1; Short Duel Mode replaces the candle ladder; Dealer AI is specified to fear a visible 5th-card 0; Godot is the Steam target engine; the classy-dark masquerade look, Demon Dealer, and 4-stage Dealer are locked. Remaining gaps stay here.
 
 ## Raise (*Tố*) — fold, 50% vs 100%, and the missed asymmetry
 
@@ -98,10 +98,23 @@ Locked-in numbers are on [rules and tricks](rules-and-tricks.md). These edges we
 - How many House Counter-Tricks are live each Short Duel hand, now that chip-band tables are gone.
 - Whether Soul Burn can be used after a forced *Ép Rút* draw, or only before the stand.
 
+## Dealer sprite states — soul-balance breakpoints still open
+
+Locked-in art on 24 Dec 2026: the *Nhà Cái* is the Demon Dealer, with four discrete sprite states tied to soul balance. Full pictures live on [art and animation](art-and-animation.md). The lock names the states. It does **not** name the gram thresholds. Theme is locked; facial aesthetics can be polished later via drop-in PNG swaps.
+
+Open breakpoints, none chosen:
+
+- Exact soul-balance cutovers among **Masked Neutral**, **Obsessed Monstrous Yandere** (as the player loses souls), and **Unmasked Human** (as the player wins).
+- Whether **Cold Disgust** (draining Coward / Maniac) can fire at all until the Short Duel edge is closed: do side-seat Soul wins drain the 63g Dealer, or do only the human's hands move Dealer Soul?
+- Whether a Dealer state may change mid-hand, or only between hands, so the picture cannot leak a hidden *quắc* or an unread raise.
+
+Until those thresholds exist, treat any specific gram number as a **hypothesis**. Do not invent breakpoints. Keep Dealer states as juice on public Soul stacks, not as a hidden-information tell.
+
 ## Other watch-items
 
 - Whether 80% House hits on 16 after a called raise farms House busts from made player hands.
 - Short Duel run-win rate from 21g vs 63g, with and without Soul Burn.
 - The archived Canvas prototype still implements 2nd Door, *Khóa Cửa*, candles, 50 → 150, and the old `dealerAnswersRaise` curve. Wiki v1 and the sketch currently disagree. See [prototype notes](../prototype/README.md).
+- Godot is locked as the Steam target engine. This repository still has no Godot project. Canvas remains the rule-iteration sketch.
 
-Those stay hypotheses until a named sim is written down on [algorithms](algorithms-and-game-theory.md).
+Balance watch-items stay hypotheses until a named sim is written down on [algorithms](algorithms-and-game-theory.md). Dealer soul-balance breakpoints stay open until a later art lock names the gram thresholds.

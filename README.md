@@ -4,9 +4,9 @@
 
 Vietnamese blackjack with a legal cheating layer. The chips are soul. You sit at a four-seat table, hide a busted hand until the *Xét*, and spend a small budget of tricks to peek, swap, plant, or raise. The House answers with face-up counter-tricks, including *Ép Rút*. The run is Short Duel Mode: 21g of Soul against a fixed *Nhà Cái* holding 63g.
 
-The soul-as-chips fantasy is inspired by D'Arby the Gambler: the wager is the self, not a plastic stack. The look is bold and approachable, in the spirit of *Drunken Goddess Reflux* — cartoon, readable, and aimed at a broad Steam audience.
+The soul-as-chips fantasy is inspired by D'Arby the Gambler: the wager is the self, not a plastic stack. The locked look is a classy-dark masquerade soul-gambling parlor: ink outlines, cel-shading, candlelit Victorian / baroque room, emerald felt, cyan Soul Chips, asymmetrical porcelain side half-masks, and a four-state Demon Dealer. Theme is locked; facial aesthetics can be polished later via drop-in PNG swaps. See [`wiki/art-and-animation.md`](wiki/art-and-animation.md).
 
-This repository is a **docs, specs, agent-workspace, and prototype-archive**. It does not lock a production language or game engine. Gameplay, algorithms, and the current playable prototype come first.
+This repository is a **docs, specs, agent-workspace, and prototype-archive**. **Godot** is locked as the target engine for the Steam build. The Canvas prototype remains for fast gameplay and rule iteration. This repository does not yet contain the Godot project. Gameplay, algorithms, and the current playable prototype come first.
 
 ## Folder map
 
@@ -55,10 +55,10 @@ Owns [`wiki/`](wiki/INDEX.md).
 
 ### 4. 21 Grams Art & Animation
 
-Owns the lightweight visual brief on [`wiki/art-and-animation.md`](wiki/art-and-animation.md).
+Owns the locked visual brief on [`wiki/art-and-animation.md`](wiki/art-and-animation.md).
 
-- Keeps art specs readable and cheap until *Tố*, Plant 0, and House Counter-Tricks stop moving.
-- Ties juice to rules beats: deal, Peek, Plant 0, *Tố*, *Ép Rút*, *Xét*, Soul Claimed.
+- Keeps the locked masquerade brief, Godot `CharacterPuppet` pipeline, asymmetrical masks, Demon Dealer wings, and 4-stage Dealer readable on [`wiki/art-and-animation.md`](wiki/art-and-animation.md).
+- Ties juice to rules beats: deal, Peek, Plant 0, *Tố*, *Ép Rút*, *Xét*, Soul Claimed, Soul Burn.
 - Does not rewrite scoring, tricks, or payouts to fit a picture.
 - Hands rule-facing juice questions back to **Game ideas** before a watch-item is treated as settled.
 
@@ -67,14 +67,14 @@ Owns the lightweight visual brief on [`wiki/art-and-animation.md`](wiki/art-and-
 1. Read [`wiki/vision-and-pillar.md`](wiki/vision-and-pillar.md) for the pitch.
 2. Read [`wiki/rules-and-tricks.md`](wiki/rules-and-tricks.md) for the v1 ruleset.
 3. Read [`wiki/algorithms-and-game-theory.md`](wiki/algorithms-and-game-theory.md) for AI seats, *Tố*, Plant 0, and House-only *Ép Rút*.
-4. Read [`wiki/open-questions-and-balance-caveats.md`](wiki/open-questions-and-balance-caveats.md) for unresolved fold, Plant 0, remaining Force Draw caveats, and Short Duel edges.
-5. Read [`wiki/art-and-animation.md`](wiki/art-and-animation.md) for the lightweight visual and juice direction.
+4. Read [`wiki/open-questions-and-balance-caveats.md`](wiki/open-questions-and-balance-caveats.md) for unresolved fold, Plant 0, remaining Force Draw caveats, Short Duel edges, and Dealer soul-balance sprite breakpoints.
+5. Read [`wiki/art-and-animation.md`](wiki/art-and-animation.md) for the locked Steam visual direction, Godot puppet pipeline, and juice beats.
 6. Play or inspect the prototype from [`prototype/README.md`](prototype/README.md).
-7. When a rule or algorithm changes, update the wiki in the same change and add a dated decision.
+7. When a rule, algorithm, engine, or art-direction note changes, update the wiki in the same change and add a dated decision.
 
 ## What this repo is not
 
-- A production app scaffold. No React, Unity, Godot, or Rust project is chosen yet.
-- A published web app. The Canvas prototype is a design artifact, archived here for agents and humans.
-- A locked art bible. Visual specs stay light until the core rules stabilize.
-- A balance certificate. Several watch-items are still open; see [open questions and balance caveats](wiki/open-questions-and-balance-caveats.md).
+- A production app scaffold. Godot is locked as the Steam target engine; this repository still does not contain the Godot project.
+- A published web app. The Canvas prototype is a design artifact, archived here for agents and humans, and remains the fast rule-iteration sketch.
+- A finished art-asset pack. Visual direction is locked on the wiki; production PNGs and the Godot scenes are not in this repository yet.
+- A balance certificate. Several watch-items are still open, including Dealer soul-balance sprite breakpoints; see [open questions and balance caveats](wiki/open-questions-and-balance-caveats.md).

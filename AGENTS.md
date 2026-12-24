@@ -4,7 +4,7 @@ Shared instructions for Grok CLI, Cursor, Claude, and any other agent working in
 
 ## Purpose
 
-This repo is the design workspace for **Xì Dách — Legal Cheating**. Prefer gameplay, rules, algorithms, and the archived prototype over any production stack. Do not scaffold a React, Unity, Godot, Rust, or other engine app unless a later decision explicitly chooses one.
+This repo is the design workspace for **Xì Dách — Legal Cheating**. Prefer gameplay, rules, algorithms, and the archived prototype over scaffolding a production app. **Godot** is locked as the target engine for the Steam build. Do not scaffold the Godot project, or any other engine app, unless a later task explicitly asks for it. The web Canvas prototype remains for fast gameplay and rule iteration.
 
 Do not publish a web app from this repository. The Canvas prototype is a design artifact. Archive and sync it under [`prototype/`](prototype/README.md).
 
@@ -14,7 +14,7 @@ Do not publish a web app from this repository. The Canvas prototype is a design 
 2. [`wiki/INDEX.md`](wiki/INDEX.md) — map of every wiki page.
 3. [`wiki/rules-and-tricks.md`](wiki/rules-and-tricks.md) — v1 ruleset.
 4. [`wiki/algorithms-and-game-theory.md`](wiki/algorithms-and-game-theory.md) — AI, *Tố*, Plant 0, and House-only *Ép Rút*.
-5. [`wiki/open-questions-and-balance-caveats.md`](wiki/open-questions-and-balance-caveats.md) — unresolved fold, Plant 0, remaining Force Draw caveats, and Short Duel edges.
+5. [`wiki/open-questions-and-balance-caveats.md`](wiki/open-questions-and-balance-caveats.md) — unresolved fold, Plant 0, remaining Force Draw caveats, Short Duel edges, and Dealer soul-balance sprite breakpoints.
 6. [`prototype/README.md`](prototype/README.md) — live canvas, blueprint checkpoint, and source-sync notes.
 
 ## Four-agent lanes
@@ -31,8 +31,8 @@ If you are acting alone, still follow the lanes: change the prototype only again
 ## Gameplay over tech stack
 
 - Argue from hands, information, stakes, and incentives.
-- Do not pick a production language or engine to make a design point.
-- Prototype code may exist (the Canvas archive is TypeScript) because a playable sketch is useful. That sketch is not a stack decision.
+- Godot is locked for the Steam build. Do not pick a different engine to make a design point.
+- Prototype code may exist (the Canvas archive is TypeScript) because a playable sketch is useful. That sketch is the rule-iteration tool, not the Steam client.
 - When a rule and the prototype disagree, say so. Do not silently rewrite the wiki to match a bug, or the prototype to match a wish.
 
 ## Consultant-style pushback
@@ -51,7 +51,7 @@ If a proposal is sound, say why, including the cost it still carries. Agreement 
 
 ## Wiki sync
 
-Whenever rules, tricks, payouts, AI behavior, or algorithms change:
+Whenever rules, tricks, payouts, AI behavior, algorithms, engine, or art direction change:
 
 1. Update the matching wiki page.
 2. Update [`wiki/INDEX.md`](wiki/INDEX.md) if a page is added, removed, or renamed.
@@ -70,7 +70,7 @@ Keep these labels apart.
 
 Do not write a hypothesis as a finding. Do not invent win rates, fold rates, or EV numbers. If a simulation has not been run, say that.
 
-Current status: wiki v1 records the 24 Dec 2026 lock-in (2nd Door cut, House-only *Ép Rút*, Short Duel Mode, 5th-card 0 Dealer fear). The archived Canvas prototype still implements the previous loop. This repository does **not** yet contain a recorded Monte Carlo balance study.
+Current status: wiki v1 records the 24 Dec 2026 lock-in (2nd Door cut, House-only *Ép Rút*, Short Duel Mode, 5th-card 0 Dealer fear, Godot Steam target, classy-dark masquerade art). The archived Canvas prototype still implements the previous loop. This repository does **not** yet contain a recorded Monte Carlo balance study or the Godot project.
 
 ## pstack
 
@@ -78,6 +78,6 @@ Use `poteto/pstack` as described in [`.cursor/rules/poteto-pstack.mdc`](.cursor/
 
 ## Out of scope unless asked
 
-- Choosing or scaffolding a production engine.
+- Scaffolding the Godot Steam project, or any other production engine app, unless asked.
 - Publishing a hosted web app.
 - Adding LLM bots as seat AI. Seat personalities stay deterministic or probabilistic algorithms so a later multiplayer drop-in can replace a seat without changing the rules.

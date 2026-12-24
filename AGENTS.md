@@ -4,7 +4,7 @@ Shared instructions for Grok CLI, Cursor, Claude, and any other agent working in
 
 ## Purpose
 
-This repo is the design workspace for **Xì Dách — Legal Cheating**. Prefer gameplay, rules, algorithms, and the archived prototype over scaffolding a production app. **Godot** is locked as the target engine for the Steam build. Do not scaffold the Godot project, or any other engine app, unless a later task explicitly asks for it. The web Canvas prototype remains for fast gameplay and rule iteration.
+This repo is the design workspace for **Xì Dách — Legal Cheating**. Prefer gameplay, rules, algorithms, and the archived prototype over expanding a production app. **Godot** is locked as the target engine for the Steam build. The Godot 4.8 GDScript project lives under [`game/`](game/project.godot). Do not expand that project into the full Steam client, or scaffold any other engine app, unless a later task explicitly asks for it. The web Canvas prototype remains for fast gameplay and rule iteration.
 
 Do not publish a web app from this repository. The Canvas prototype is a design artifact. Archive and sync it under [`prototype/`](prototype/README.md).
 
@@ -16,6 +16,7 @@ Do not publish a web app from this repository. The Canvas prototype is a design 
 4. [`wiki/algorithms-and-game-theory.md`](wiki/algorithms-and-game-theory.md) — AI, *Tố*, Plant 0, and House-only *Ép Rút*.
 5. [`wiki/open-questions-and-balance-caveats.md`](wiki/open-questions-and-balance-caveats.md) — unresolved fold, Plant 0, remaining Force Draw caveats, Short Duel edges, and Dealer soul-balance sprite breakpoints.
 6. [`prototype/README.md`](prototype/README.md) — live canvas, blueprint checkpoint, and source-sync notes.
+7. [`game/project.godot`](game/project.godot) — Godot 4.8 Demon Dealer animation demo.
 
 ## Four-agent lanes
 
@@ -70,7 +71,7 @@ Keep these labels apart.
 
 Do not write a hypothesis as a finding. Do not invent win rates, fold rates, or EV numbers. If a simulation has not been run, say that.
 
-Current status: wiki v1 records the 24 Dec 2026 lock-in (2nd Door cut, House-only *Ép Rút*, Short Duel Mode, 5th-card 0 Dealer fear, Godot Steam target, classy-dark masquerade art). The archived Canvas prototype still implements the previous loop. This repository does **not** yet contain a recorded Monte Carlo balance study or the Godot project.
+Current status: wiki v1 records the 24 Dec 2026 lock-in (2nd Door cut, House-only *Ép Rút*, Short Duel Mode, 5th-card 0 Dealer fear, Godot Steam target, classy-dark masquerade art). The archived Canvas prototype still implements the previous loop. [`game/`](game/project.godot) holds a Godot 4.8 Demon Dealer animation demo. This repository does **not** yet contain a recorded Monte Carlo balance study or the playable Godot table.
 
 ## pstack
 
@@ -78,6 +79,6 @@ Use `poteto/pstack` as described in [`.cursor/rules/poteto-pstack.mdc`](.cursor/
 
 ## Out of scope unless asked
 
-- Scaffolding the Godot Steam project, or any other production engine app, unless asked.
+- Expanding the Godot project under [`game/`](game/project.godot) into the full Steam client, or scaffolding any other production engine app, unless asked.
 - Publishing a hosted web app.
 - Adding LLM bots as seat AI. Seat personalities stay deterministic or probabilistic algorithms so a later multiplayer drop-in can replace a seat without changing the rules.

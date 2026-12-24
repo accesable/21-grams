@@ -230,7 +230,9 @@ Blueprint checkpoint: `acf5bda6645942c6a4`.
 
 **Superseded in part 2026-12-24.** Godot, sliced PNGs, `AnimationPlayer` / `Tween`s, and the reusable `CharacterPuppet` stay. Required v1 `HandPivot` / `HandSprite` poses are retired. Cards and Soul Chips animate on their own in v1. The Dealer `WingSprite` layer is added behind `BodySprite`. See the later 24 Dec refinement entry.
 
-**Trade-off.** A named Steam engine plus one puppet scene keeps production aimed at a shippable client without throwing away the Canvas sketch that still iterates rules. The cost is two artifacts to keep honest: wiki rules, Canvas loop, and later Godot presentation can drift. This repository still does not contain the Godot project. Exact Soul-Chip lighting values and Tween timings are unspecified.
+**Trade-off.** A named Steam engine plus one puppet scene keeps production aimed at a shippable client without throwing away the Canvas sketch that still iterates rules. The cost is two artifacts to keep honest: wiki rules, Canvas loop, and later Godot presentation can drift. Exact Soul-Chip lighting values and Tween timings are unspecified.
+
+**Superseded in part 2026-12-24.** The Godot 4.8 project now lives under [`game/`](../game/project.godot). See the later 24 Dec Godot project entry.
 
 **Rejected.** Leaving the production engine open. Scaffolding Unity, React, or Rust as the Steam client. Replacing the Canvas prototype as the fast rule-iteration tool. Full-body frame animation as the v1 pipeline.
 
@@ -255,3 +257,13 @@ Blueprint checkpoint: `acf5bda6645942c6a4`.
 **Trade-off.** The rename and porcelain side-masks keep the parlor classy and keep eye plus mouth/jaw tells readable on the seats that bluff. Stage 3's full mask sells the obsession beat and weakens Dealer mouth tells in that state only. Dropping mandatory hand poses cuts v1 asset count; chip and card motion must carry *Tố* and Soul Burn until v1.5. Wings add two Dealer PNGs and a background layer. Exact gram breakpoints stay open.
 
 **Rejected.** Keeping fanservice Dealer framing. Symmetric half-masks that hide both eyes or the mouth. Required v1 hand-pose sheets. Leaving wings off the Demon Dealer puppet.
+
+---
+
+## 2026-12-24 — Godot 4.8 project and Demon Dealer animation demo
+
+**Decision.** Scaffold a Godot 4.8 GDScript (non-.NET) project under [`game/`](../game/project.godot). Move the Demon Dealer sprite kit from `assets/characters/demon-dealer/` to [`game/assets/characters/demon-dealer/`](../game/assets/characters/demon-dealer/). Main scene: [`DemonDealerDemo.tscn`](../game/scenes/DemonDealerDemo.tscn), driven by the reusable [`CharacterPuppet`](../game/scenes/CharacterPuppet.tscn). Demo controls: keys `1`–`4` switch the four Dealer stages; `Space` / `Enter` play *Tố! Slam*. Keep the Canvas prototype as the fast rule-iteration sketch.
+
+**Trade-off.** A real Godot project lets the locked `CharacterPuppet` pipeline run against the v1 busts without waiting for the full table. The cost is a third artifact to keep honest: wiki rules, Canvas loop, and Godot presentation can drift. The demo does not implement deals, tricks, hidden *quắc*, or Short Duel Soul. Exact Dealer soul-balance breakpoints stay open.
+
+**Rejected.** Leaving the sprite kit at the repository root after the Godot project landed. Scaffolding a .NET / C# Godot project. Replacing the Canvas prototype as the rule-iteration tool. Treating the animation demo as the Steam client.

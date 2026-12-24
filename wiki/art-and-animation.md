@@ -8,6 +8,8 @@ This page supersedes the earlier pit-boss / human-cast / non-waifu brief. Ink ou
 
 **Godot** is locked as the target engine for the real Steam build. The web Canvas prototype remains the fast gameplay and rule-iteration sketch. This repository still archives that Canvas module; it does not yet contain the Godot project.
 
+The v1 Demon Dealer bust kit lives in [`assets/characters/demon-dealer/`](../assets/characters/demon-dealer/): four brooch-aligned 512×512 RGBA stages, a checkerboard alignment preview, [`puppet-spec.json`](../assets/characters/demon-dealer/puppet-spec.json), and [`slice_sprites.py`](../assets/characters/demon-dealer/slice_sprites.py). Those four PNGs are complete busts. Separate `WingSprite` art is still unsliced.
+
 Art pipeline for the Steam build:
 
 - Sliced fixed-canvas transparent PNGs.

@@ -22,6 +22,7 @@ Master map of the **21 Grams** (*Xì Dách — Legal Cheating*) LLM wiki. One to
 | [Agent instructions](../AGENTS.md) | Shared rules for gameplay-first work, the Godot Steam lock, pushback, wiki sync, and verified vs hypothesis. |
 | [Prototype archive](../prototype/README.md) | Live Canvas prototype, Excalidraw v1 blueprint checkpoint, and source-sync notes. |
 | [Canvas source](../prototype/canvas/source.canvas.tsx) | Archived playable prototype source. |
+| [Demon Dealer sprite kit](../assets/characters/demon-dealer/) | Godot v1 busts: four brooch-aligned 512×512 RGBA stages, alignment preview, puppet timing spec, and slicer script. |
 
 ## How to keep this wiki current
 

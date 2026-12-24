@@ -14,6 +14,7 @@ This repository is a **docs, specs, agent-workspace, and prototype-archive**. **
 | --- | --- |
 | [`wiki/`](wiki/INDEX.md) | LLM wiki: vision, user stories, v1 rules, algorithms, open questions, art direction, and the decision log. Start at [`wiki/INDEX.md`](wiki/INDEX.md). |
 | [`prototype/`](prototype/README.md) | Archived playable Canvas prototype and notes for keeping [`prototype/canvas/source.canvas.tsx`](prototype/canvas/source.canvas.tsx) in sync with the live canvas. |
+| [`assets/characters/demon-dealer/`](assets/characters/demon-dealer/) | Godot Demon Dealer sprite kit: four brooch-aligned 512×512 RGBA stage busts, checkerboard alignment preview, `puppet-spec.json`, and `slice_sprites.py`. |
 | [`.cursor/`](.cursor/rules/gameplay-first.mdc) | Always-on and wiki-scoped agent rules: gameplay-first work, `poteto/pstack` conventions, and wiki writing rules. |
 
 Shared agent instructions live in [`AGENTS.md`](AGENTS.md). [`GROK.md`](GROK.md) and [`CLAUDE.md`](CLAUDE.md) point there.
@@ -76,5 +77,5 @@ Owns the locked visual brief on [`wiki/art-and-animation.md`](wiki/art-and-anima
 
 - A production app scaffold. Godot is locked as the Steam target engine; this repository still does not contain the Godot project.
 - A published web app. The Canvas prototype is a design artifact, archived here for agents and humans, and remains the fast rule-iteration sketch.
-- A finished art-asset pack. Visual direction is locked on the wiki; production PNGs and the Godot scenes are not in this repository yet.
+- A finished art-asset pack. The Demon Dealer v1 bust kit is in [`assets/characters/demon-dealer/`](assets/characters/demon-dealer/). Godot scenes, wing slices, side-seat sheets, and optional v1.5 hand overlays are not in this repository yet.
 - A balance certificate. Several watch-items are still open, including Dealer soul-balance sprite breakpoints; see [open questions and balance caveats](wiki/open-questions-and-balance-caveats.md).

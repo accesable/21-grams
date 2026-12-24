@@ -1,0 +1,336 @@
+{
+  "asset_set": "demon-dealer",
+  "version": "v1",
+  "engine": "Godot 4.x",
+  "source_sheet": {
+    "path": "/cursor/stores/user/grok-bot/agents/b52dfa6c-d382-423d-9ed0-7d66233f70a8/assets/28ff388cc8522f1ebf59a51d32ff02b80ae247b927e876829369df9244e5baf6.jpg",
+    "size": [
+      1280,
+      720
+    ],
+    "note": "Top row = 4 chest-up Demon Dealer stages. Bottom row = 3 hand poses, excluded from v1."
+  },
+  "canvas": {
+    "width": 512,
+    "height": 512,
+    "format": "PNG RGBA, straight (non-premultiplied) alpha",
+    "scale": "1:1 native pixels from the source sheet (no upscaling)",
+    "filter_hint": "Use nearest or linear; source is ~450px tall, so display at <=1x of native for crisp ink lines."
+  },
+  "alignment": {
+    "anchor_feature": "ruby brooch / collar centre",
+    "anchor_canvas_px": [
+      256,
+      300
+    ],
+    "brooch_source_px": {
+      "stage1_masked_neutral": [
+        158,
+        272.5
+      ],
+      "stage2_cold_disgust": [
+        462,
+        275
+      ],
+      "stage3_monstrous_yandere": [
+        779,
+        284
+      ],
+      "stage4_unmasked_human": [
+        1094,
+        281
+      ]
+    },
+    "note": "Every stage is translated (never scaled) so the brooch lands on [256, 300]. Verified by 50% blend overlays of the brooches."
+  },
+  "pivots": {
+    "HeadPivot": {
+      "canvas_px": [
+        256,
+        300
+      ],
+      "description": "Collar/brooch anchor. Put the puppet origin here so stage swaps, pops and tilts rotate around the collar."
+    },
+    "BodyOrigin": {
+      "canvas_px": [
+        256,
+        466
+      ],
+      "description": "Bottom-centre of the bust, where the vest fade ends (stage bottoms land between y~456 and y~468 because the source art fades at slightly different heights)."
+    },
+    "sprite_offset_if_centered": [
+      -256,
+      -300
+    ],
+    "sprite_setup": "Sprite2D: centered = false, offset = (-256, -300) so the brooch sits on the node origin (HeadPivot)."
+  },
+  "stages": [
+    {
+      "id": "stage1_masked_neutral",
+      "file": "stage1_masked_neutral.png",
+      "label": "Masked Neutral",
+      "wings": "folded"
+    },
+    {
+      "id": "stage2_cold_disgust",
+      "file": "stage2_cold_disgust.png",
+      "label": "Cold Disgust (side-seat soul)",
+      "wings": "folded"
+    },
+    {
+      "id": "stage3_monstrous_yandere",
+      "file": "stage3_monstrous_yandere.png",
+      "label": "Obsessed Monstrous Yandere (player losing)",
+      "wings": "flared",
+      "notes": "Includes dark horns, comic sparks and cyan soul-smoke in the same texture."
+    },
+    {
+      "id": "stage4_unmasked_human",
+      "file": "stage4_unmasked_human.png",
+      "label": "Unmasked Human (player winning)",
+      "wings": "hidden"
+    }
+  ],
+  "godot_scene": {
+    "root": "CharacterPuppet (Node2D)  # origin = HeadPivot / brooch",
+    "children": [
+      "WingSprite (Sprite2D)        # behind body; z_index = -1; wings_folded / wings_flared / hidden. Art not sliced yet.",
+      "BodySprite (Sprite2D)        # v1: holds the full bust texture for the current stage (centered=false, offset=(-256,-300))",
+      "HeadPivot (Marker2D)         # at (0,0) = brooch; reserved for future separate head/face layers",
+      "  FaceSprite (Sprite2D)      # future: swappable face layers on the same canvas/anchor; unused while stages are full busts",
+      "FXAnchor (Marker2D)          # soul-smoke / crack particles origin, around the head",
+      "AnimationPlayer              # clips: idle_breathe, face_pop, to_raise_slam, xet_reveal, stage_transition",
+      "AudioStreamPlayer            # optional SFX synced on the same beats"
+    ],
+    "v1_note": "The 4 PNGs are complete busts (body + head + mask in one texture), so in v1 the stage swap changes BodySprite.texture. FaceSprite/HeadPivot are kept in the hierarchy so later face-only layers drop in without restructuring. No hand sprites in v1."
+  },
+  "animations": {
+    "idle_breathe": {
+      "loop": true,
+      "duration_s": 2.4,
+      "tracks": [
+        {
+          "target": "CharacterPuppet",
+          "property": "scale",
+          "keys": [
+            {
+              "t": 0,
+              "value": [
+                1,
+                1
+              ]
+            },
+            {
+              "t": 1.2,
+              "value": [
+                0.995,
+                1.015
+              ]
+            },
+            {
+              "t": 2.4,
+              "value": [
+                1,
+                1
+              ]
+            }
+          ],
+          "easing": "sine_in_out"
+        },
+        {
+          "target": "CharacterPuppet",
+          "property": "position.y",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0
+            },
+            {
+              "t": 1.2,
+              "value": -2
+            },
+            {
+              "t": 2.4,
+              "value": 0
+            }
+          ],
+          "easing": "sine_in_out",
+          "units": "px"
+        }
+      ],
+      "notes": "Subtle; must not distract from tells. Pause during hit-stop."
+    },
+    "face_pop": {
+      "trigger": "expression / stage texture swap (instant swap at t=0)",
+      "duration_s": 0.14,
+      "tracks": [
+        {
+          "target": "CharacterPuppet",
+          "property": "scale",
+          "keys": [
+            {
+              "t": 0,
+              "value": [
+                1,
+                1
+              ]
+            },
+            {
+              "t": 0.05,
+              "value": [
+                1.06,
+                0.92
+              ]
+            },
+            {
+              "t": 0.1,
+              "value": [
+                0.97,
+                1.05
+              ]
+            },
+            {
+              "t": 0.14,
+              "value": [
+                1,
+                1
+              ]
+            }
+          ],
+          "easing": "back_out"
+        }
+      ],
+      "notes": "Swap the texture on the first frame, then squash-and-stretch. Pivot at brooch keeps the swap from shifting."
+    },
+    "to_raise_slam": {
+      "trigger": "Tố! (raise) chip slam",
+      "duration_s": 0.42,
+      "hit_stop": {
+        "start_s": 0,
+        "duration_s": 0.08,
+        "notes": "Freeze gameplay animation/tweens for ~5 frames at 60fps on impact."
+      },
+      "camera_punch_in": {
+        "zoom_from": 1,
+        "zoom_to": 1.08,
+        "in_s": 0.1,
+        "hold_s": 0.12,
+        "out_s": 0.2,
+        "easing_in": "cubic_out",
+        "easing_out": "cubic_in_out"
+      },
+      "screen_shake": {
+        "start_s": 0,
+        "duration_s": 0.22,
+        "amplitude_px": 6,
+        "frequency_hz": 30,
+        "decay": "exponential"
+      },
+      "dealer_reaction": "face_pop on the same frame as impact"
+    },
+    "xet_reveal": {
+      "trigger": "Xét (showdown) reveal",
+      "duration_s": 0.95,
+      "heartbeat_pause": {
+        "start_s": 0,
+        "duration_s": 0.45,
+        "notes": "Hold before the flip; optional subtle scale pulse 1.00 -> 1.02 -> 1.00 over 0.45s, sine_in_out."
+      },
+      "card_flip": {
+        "start_s": 0.45,
+        "duration_s": 0.22,
+        "easing": "cubic_in_out",
+        "notes": "Scale.x 1 -> 0 -> 1, swap to face texture at midpoint (0.56s)."
+      },
+      "flash": {
+        "start_s": 0.56,
+        "duration_s": 0.12,
+        "color": "#EAFBFF",
+        "peak_alpha": 0.65,
+        "easing": "quad_out"
+      },
+      "after": "Dealer/side-seat reaction face_pop at 0.60s"
+    },
+    "stage_transition": {
+      "trigger": "Settled public soul change crossing a stage threshold (never mid-hand hidden info)",
+      "variants": {
+        "to_stage3_full_mask_monster": {
+          "duration_s": 0.8,
+          "beats": [
+            {
+              "t": 0,
+              "action": "mask crack flash: white/cyan flash on dealer, 0.06s"
+            },
+            {
+              "t": 0.06,
+              "action": "hit-stop 0.07s"
+            },
+            {
+              "t": 0.13,
+              "action": "swap BodySprite to stage3_monstrous_yandere; scale [1.08, 0.90] -> [1.0, 1.0] over 0.22s, back_out"
+            },
+            {
+              "t": 0.13,
+              "action": "WingSprite -> wings_flared, scale 0.85 -> 1.05 -> 1.0 over 0.30s, back_out"
+            },
+            {
+              "t": 0.2,
+              "action": "camera punch-in zoom 1.0 -> 1.06 over 0.15s, return over 0.30s"
+            },
+            {
+              "t": 0.13,
+              "action": "screen shake amplitude 4px, 0.25s, exponential decay"
+            }
+          ]
+        },
+        "to_stage4_unmasked_human": {
+          "duration_s": 0.9,
+          "beats": [
+            {
+              "t": 0,
+              "action": "mask drops: short downward drift cue / crack SFX, 0.15s"
+            },
+            {
+              "t": 0.15,
+              "action": "crossfade BodySprite to stage4_unmasked_human over 0.35s, sine_in_out"
+            },
+            {
+              "t": 0.15,
+              "action": "WingSprite fade out over 0.30s"
+            },
+            {
+              "t": 0.5,
+              "action": "face_pop (small, startle)"
+            }
+          ]
+        },
+        "to_stage2_cold_disgust": {
+          "duration_s": 0.3,
+          "beats": [
+            {
+              "t": 0,
+              "action": "swap to stage2_cold_disgust + face_pop"
+            },
+            {
+              "t": 0.14,
+              "action": "hold; return to previous stage after 1.2s with face_pop"
+            }
+          ]
+        },
+        "return_to_stage1": {
+          "duration_s": 0.4,
+          "beats": [
+            {
+              "t": 0,
+              "action": "crossfade to stage1_masked_neutral over 0.40s, sine_in_out; wings folded"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "slicing": {
+    "script": "slice_sprites.py",
+    "method": "Edge-connected flood fill of background-like pixels (colour distance from charcoal RGB ~[18.7,19.7,22.1]), so enclosed dark hair stays opaque; bottom hand-pose row cut at source y=451; stray bottom-row cyan wisp removed; bust bottoms fade to transparent over source y 432-450; rim anti-aliasing from colour distance with background decontamination."
+  }
+}

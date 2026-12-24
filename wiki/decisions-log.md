@@ -1,8 +1,8 @@
 # Decisions log
 
-Chronological record of major design decisions for **Xì Dách — Legal Cheating**, 23–24 Dec 2026. Each entry names the choice and the trade-off.
+Chronological record of major design decisions for **21 Grams** (*Xì Dách — Legal Cheating*), 23–24 Dec 2026. Each entry names the choice and the trade-off.
 
-Related pages: [vision](vision-and-pillar.md), [rules](rules-and-tricks.md), [algorithms](algorithms-and-game-theory.md), [prototype](../prototype/README.md).
+Related pages: [vision](vision-and-pillar.md), [rules](rules-and-tricks.md), [algorithms](algorithms-and-game-theory.md), [art and animation](art-and-animation.md), [prototype](../prototype/README.md).
 
 No Monte Carlo study is attached to these decisions. Prototype probabilities are implementation facts, not measured balance results.
 
@@ -127,3 +127,23 @@ Blueprint checkpoint: `acf5bda6645942c6a4`.
 **Trade-off.** Design can move without a stack fight. The cost is that "the game" currently lives in a canvas sketch plus these pages, not in a production client.
 
 **Rejected.** Scaffolding a React, Unity, Godot, or Rust app in this first repository.
+
+---
+
+## 2026-12-24 — Official title: 21 Grams
+
+**Decision.** The official game and repository name is **21 Grams** (`21-grams`). The subtitle remains ***Xì Dách — Legal Cheating***. Chips and candles read as soul: a soul-as-chips gambling theme inspired by D'Arby the Gambler.
+
+**Trade-off.** A short title travels better on a store page than the rules subtitle alone. The subtitle still tells a *Xì Dách* player what the hand is. The soul theme raises the stakes of the 50 → 150 climb; it must not bury the card rules.
+
+**Rejected.** Shipping under the subtitle alone, or renaming the card game away from *Xì Dách*.
+
+---
+
+## 2026-12-24 — Initial art and animation direction
+
+**Decision.** Adopt a bold, approachable cartoon look inspired by *Drunken Goddess Reflux*: ink outlines, cel-shading, warm candlelit table, cyan/gold Soul Chips and Soul Candles. Animate with low-scope 2D puppet / expression-swap rigs, squash-and-stretch, hit-stop, camera punch-ins, and comic flashes. Full brief: [art and animation](art-and-animation.md).
+
+**Trade-off.** A readable Steam-facing cartoon sells the table to a broad audience and stays cheap to produce. The cost is less painterly atmosphere, and juice that must wait on rules that are still moving.
+
+**Rejected.** A niche illustration style that would narrow the audience, and a high-scope frame-animation pipeline before the core rules stabilize. Art specs stay lightweight until then.

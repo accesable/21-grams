@@ -1,16 +1,18 @@
 # Vision and pillars
 
-**Xì Dách — Legal Cheating** is Vietnamese blackjack in one smoky room. The familiar game is the floor. Legal cheating is the layer on top. The stakes are a debt, three candles, and a short climb across three tables.
+**21 Grams** is the official title. The subtitle is ***Xì Dách — Legal Cheating***: Vietnamese blackjack in one smoky room. The familiar game is the floor. Legal cheating is the layer on top. The stakes are a soul debt, three Soul Candles, and a short climb across three tables.
 
-See also: [user stories](user-stories.md), [rules and tricks](rules-and-tricks.md), [algorithms](algorithms-and-game-theory.md), [decisions log](decisions-log.md).
+See also: [user stories](user-stories.md), [rules and tricks](rules-and-tricks.md), [algorithms](algorithms-and-game-theory.md), [art and animation](art-and-animation.md), [decisions log](decisions-log.md).
 
 ## Pitch
 
-You owe the house. You sit down with 50 chips and three candles. Reach 150 chips and the debt is paid. Go broke and a candle burns; the stack refills to 40. Lose the last candle and the house keeps the table.
+You owe the house more than money. The chips on the felt are soul. You sit down with 50 Soul Chips and three Soul Candles. Reach 150 chips and the debt is paid. Go broke and a candle burns; the stack refills to 40. Lose the last candle and the house keeps what is left of you.
 
-The hand is still *Xì Dách*: hit or stand, *đủ tuổi* at 16, naturals, *Ngũ Linh*, and a busted *quắc* that stays hidden until the *Xét*. What changes is permission. Peeking the shoe, swapping a card, planting a 0, opening a second *cửa*, and raising (*Tố*) are legal at this table. The *Nhà Cái* cheats back, face-up.
+The soul-as-chips theme is inspired by D'Arby the Gambler: the wager is personal, theatrical, and a little cruel. The hand is still *Xì Dách*: hit or stand, *đủ tuổi* at 16, naturals, *Ngũ Linh*, and a busted *quắc* that stays hidden until the *Xét*. What changes is permission. Peeking the shoe, swapping a card, planting a 0, opening a second *cửa*, and raising (*Tố*) are legal at this table. The *Nhà Cái* cheats back, face-up.
 
 Two other seats fill the room: a Coward and a Maniac. They are algorithms with readable tells, so the table feels occupied before any online multiplayer exists.
+
+The intended look is bold, approachable cartoon — expressive like *Drunken Goddess Reflux*, readable on a Steam store page, non-anime and non-waifu, and aimed at a broad audience.
 
 ## Four-part blueprint
 
@@ -38,14 +40,14 @@ Cheating is a budget, not a secret the UI hides from the player.
 
 The design test: every trick needs a counter, a cost, or a read. A trick that is always correct is a leak. Open leaks and watch-items are listed in [algorithms and game theory](algorithms-and-game-theory.md).
 
-### 3. Visceral stakes: 3 Candles and 50 → 150 across 3 tables
+### 3. Visceral stakes: 3 Soul Candles and 50 → 150 across 3 tables
 
-The run is short and physical.
+The run is short and physical. Chips read as soul. Candles read as remaining life.
 
 | Piece | v1 value |
 | --- | --- |
-| Candles | 3 lives |
-| Starting stack | 50 chips |
+| Soul Candles | 3 lives |
+| Starting stack | 50 Soul Chips |
 | Refill after a burn | 40 chips |
 | Debt target | 150 chips |
 | Table 1 | under 70 chips, min bet 5 |
@@ -71,7 +73,8 @@ Hand 1 stays Peek-only so the first round teaches the table before the full kit 
 
 - A hand that a *Xì Dách* player recognizes in one deal.
 - Cheating that creates choices, including the choice to look honest.
-- Stakes the player can see: candles, chips, table minimums.
+- Stakes the player can see: Soul Candles, Soul Chips, table minimums.
 - A loop short enough to replay immediately.
+- A bold cartoon table that reads at a glance. Art stays lightweight until the rules stabilize; see [art and animation](art-and-animation.md).
 
 Production language and engine are still open. The playable reference is the [Canvas prototype](../prototype/README.md).
